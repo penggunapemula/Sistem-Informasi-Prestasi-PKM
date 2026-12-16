@@ -1,0 +1,17 @@
+@import 'tailwindcss';
+@import './base/tokens.css';
+@import './base/components.css';
+@import './base/layout.css';
+
+/* Tailwind v4 memindai Blade, PHP (kelas pada enum), dan JS agar utilitas lama tetap terbaca. */
+@source '../views/**/*.blade.php';
+@source '../../app/**/*.php';
+@source '../js/**/*.js';
+
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: 15px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+img, svg { max-width: 100%; }
+::selection { background: var(--blue-100); }
+:focus-visible { outline: none; box-shadow: var(--focus); border-radius: 4px; }
+h1, h2, h3, h4 { margin: 0; }

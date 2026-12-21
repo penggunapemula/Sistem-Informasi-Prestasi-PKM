@@ -16,6 +16,21 @@
     </dl>
     <h3 class="mb-2 mt-5 text-sm font-semibold">Dokumen</h3>
     <x-document-list :documents="$submission->documents" route="pkm.document.download" />
+    @if ($submission->proposalVersions->isNotEmpty())
+        <h3 class="mb-2 mt-5 text-sm font-semibold">Versi proposal</h3>
+        <div class="space-y-3">
+            @foreach ($submission->proposalVersions as $version)
+                <section class="rounded border border-slate-200 p-3 text-sm">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <strong>Versi {{ $version->version_no }} — {{ $version->title }}</strong>
+                        @if ($version->locked_at)<span class="text-xs text-slate-500">Terkunci {{ $version->locked_at->format('d M Y H:i') }}</span>@endif
+                    </div>
+                    <p class="mt-1 text-slate-600">{{ $version->change_note ?: 'Tidak ada catatan perubahan.' }}</p>
+                    <x-document-list :documents="$version->documents" route="pkm.document.download" />
+                </section>
+            @endforeach
+        </div>
+    @endif
     @if ($submission->verifications->isNotEmpty())
         <h3 class="mb-2 mt-5 text-sm font-semibold">Catatan verifikasi</h3>
         <ul class="space-y-2 text-sm">

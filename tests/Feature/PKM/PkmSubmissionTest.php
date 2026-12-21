@@ -62,15 +62,19 @@ it('lets only the leader create and submit a proposal; notifies the supervisor',
 
     expect($s->fresh()->status)->toBe(PkmStatus::WaitingLecturer);
     expect($team->supervisorUsers->first()->notifications)->toHaveCount(1);
+    expect($s->latestProposalVersion->locked_at)->not->toBeNull();
 });
 
 it('uploads a draft document for supervision', function () {
     $s = PkmSubmission::factory()->create();
 
     $this->actingAs($s->team->leader)->put(route('pkm.mahasiswa.submission.update', $s), [
-        'title' => 'Judul Baru', 'abstract' => 'Abstrak', 'type' => 'draft',
+        'title' => 'Judul Baru', 'abstract' => 'Abstrak', 'type' => 'draft', 'change_note' => 'Memperbarui latar belakang.',
         'documents' => [UploadedFile::fake()->create('draft.pdf', 200, 'application/pdf')],
     ])->assertRedirect();
 
-    expect($s->fresh()->title)->toBe('Judul Baru')->and($s->documents)->toHaveCount(1);
+    expect($s->fresh()->title)->toBe('Judul Baru')->and($s->documents)->toHaveCount(1)
+        ->and($s->proposalVersions)->toHaveCount(1)
+        ->and($s->latestProposalVersion->change_note)->toBe('Memperbarui latar belakang.')
+        ->and($s->latestProposalVersion->documents)->toHaveCount(1);
 });

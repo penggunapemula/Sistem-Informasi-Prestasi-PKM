@@ -27,6 +27,7 @@ class Navigation
                 ['label' => 'Layanan', 'items' => [
                     $item('Prestasi Saya', 'prestasi.mahasiswa.index', 'trophy', 'prestasi.mahasiswa.*'),
                     $item('PKM Saya', 'pkm.mahasiswa.index', 'flask', 'pkm.mahasiswa.*'),
+                    $item('Pembinaan & Monev PKM', 'pkm.monitoring.index', 'chart', 'pkm.monitoring.*'),
                 ]],
                 ['label' => 'Komunikasi & Arsip', 'items' => [$chat, $item('Jadwal Bimbingan', 'guidance.index', 'calendar', 'guidance.*'), $item('Pusat Dokumen', 'documents.index', 'folder'), $activity]],
                 ['label' => 'Informasi Publik', 'items' => [
@@ -39,6 +40,8 @@ class Navigation
                 ['label' => 'Persetujuan', 'items' => [
                     $item('Verifikasi Prestasi', 'prestasi.dosen.index', 'trophy', 'prestasi.dosen.*'),
                     $item('Bimbingan PKM', 'pkm.dosen.supervision', 'flask', 'pkm.dosen.*'),
+                    $item('Review Proposal PKM', 'pkm.dosen.reviewer.index', 'badge-check', 'pkm.dosen.reviewer.*'),
+                    $item('Pembinaan & Monev PKM', 'pkm.monitoring.index', 'chart', 'pkm.monitoring.*'),
                 ]],
                 ['label' => 'Komunikasi & Arsip', 'items' => [$chat, $item('Jadwal Bimbingan', 'guidance.index', 'calendar', 'guidance.*', $this->guidancePending($user)), $activity]],
             ],
@@ -47,12 +50,16 @@ class Navigation
                 ['label' => 'Verifikasi', 'items' => [
                     $item('Verifikasi Prestasi', 'prestasi.admin.index', 'trophy', 'prestasi.admin.*'),
                     $item('Verifikasi PKM', 'pkm.admin.index', 'flask', 'pkm.admin.index|pkm.admin.show'),
+                    $item('Pembinaan & Monev PKM', 'pkm.monitoring.index', 'chart', 'pkm.monitoring.*'),
                     $item('Skema PKM', 'pkm.admin.scheme.index', 'layers', 'pkm.admin.scheme.*'),
                     $item('Periode PKM', 'pkm.admin.period.index', 'calendar', 'pkm.admin.period.*'),
                 ]],
                 ['label' => 'Pengelolaan', 'items' => [
-                    $item('Pengguna & Hak Akses', 'admin.users.index', 'users', 'admin.users.*'),
+                    $item('CMS Direktorat', 'operator.dashboard', 'layout', 'operator.*'),
+                    $item('Berita Publik', 'operator.news.index', 'newspaper', 'operator.news.*'),
                     $item('Pengumuman', 'admin.announcements.index', 'megaphone', 'admin.announcements.*'),
+                    $item('Pengaturan Website', 'operator.settings', 'sliders', 'operator.settings'),
+                    $item('Pengguna & Hak Akses', 'admin.users.index', 'users', 'admin.users.*'),
                     $item('Laporan', 'reports.index', 'chart', 'reports.*'),
                 ]],
                 ['label' => 'Komunikasi & Arsip', 'items' => [$chat, $activity]],

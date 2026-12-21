@@ -2,13 +2,34 @@
 
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Auth\SsoController;
+use App\Http\Controllers\Public\DirectoratePublicController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', fn () => auth()->check() ? redirect()->route('dashboard') : view('welcome-public'))->name('home');
+Route::get('/', [DirectoratePublicController::class, 'home'])->name('home');
+Route::prefix('direktorat')->name('directorate.')->group(function () {
+    Route::get('/profil', [DirectoratePublicController::class, 'profile'])->name('profile');
+    Route::get('/visi-misi', [DirectoratePublicController::class, 'vision'])->name('vision');
+    Route::get('/struktur-organisasi', [DirectoratePublicController::class, 'organization'])->name('organization');
+});
+Route::get('/berita', [DirectoratePublicController::class, 'news'])->name('public.news.index');
+Route::get('/berita/{news}', [DirectoratePublicController::class, 'newsShow'])->name('public.news.show');
+Route::get('/pengumuman', [DirectoratePublicController::class, 'announcements'])->name('public.announcements');
+Route::get('/pengumuman/{announcement}', [DirectoratePublicController::class, 'announcementShow'])->name('public.announcements.show');
+Route::get('/agenda', [DirectoratePublicController::class, 'agenda'])->name('public.agenda');
+Route::get('/layanan', [DirectoratePublicController::class, 'services'])->name('public.services');
+Route::get('/sistem-informasi', [DirectoratePublicController::class, 'systems'])->name('public.systems');
+Route::get('/galeri', [DirectoratePublicController::class, 'gallery'])->name('public.gallery');
+Route::get('/dokumen', [DirectoratePublicController::class, 'documents'])->name('public.documents');
+Route::get('/dokumen/{document}/unduh', [DirectoratePublicController::class, 'documentDownload'])->name('public.documents.download');
+Route::get('/faq', [DirectoratePublicController::class, 'faq'])->name('public.faq');
+Route::get('/kontak', [DirectoratePublicController::class, 'contact'])->name('public.contact');
+Route::get('/pencarian', [DirectoratePublicController::class, 'search'])->name('public.search');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->name('login.attempt');
+    Route::redirect('/operator/login', '/login')->name('operator.login');
+    Route::post('/operator/login', [AuthController::class, 'login'])->name('operator.login.attempt');
 });
 // Titik masuk dari SIMAK-NG (aktif bila SIMAK_AUTH_MODE=simak).
 Route::get('/sso', [SsoController::class, 'consume'])->middleware('throttle:30,1')->name('sso.consume');
@@ -19,3 +40,4 @@ Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->n
 // dan didaftarkan oleh service provider modul tersebut.
 require __DIR__.'/core/dashboard.php';
 require __DIR__.'/core/account.php';
+require __DIR__.'/modules/core.php';

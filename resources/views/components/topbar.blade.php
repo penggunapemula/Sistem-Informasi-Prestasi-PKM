@@ -1,6 +1,6 @@
 <header class="topbar">
     <button type="button" class="icon-btn" data-nav-toggle aria-label="Buka menu" id="navToggle"><x-icon name="menu" /></button>
-    <a href="{{ route('dashboard') }}" class="topbar-brand" aria-label="Beranda"><span class="brand-mark">UN</span><strong>KEMAHASISWAAN</strong></a>
+    <a href="{{ route('dashboard') }}" class="topbar-brand" aria-label="Beranda"><x-brand /></a>
     <form action="{{ route('search') }}" method="GET" class="topbar-search" role="search">
         <x-icon name="search" />
         <input type="search" name="q" value="{{ request()->routeIs('search') ? request('q') : '' }}" placeholder="Cari prestasi, PKM…" aria-label="Pencarian global" minlength="2">

@@ -8,8 +8,11 @@
     @if ($submission) @method('PUT') @endif
     <x-field label="Judul proposal" name="title" :value="$submission?->title" />
     <x-field label="Abstrak" name="abstract" type="textarea" :value="$submission?->abstract" />
-    <x-select label="Jenis dokumen yang diunggah" name="type" :options="['draft' => 'Draft (untuk bimbingan)', 'proposal' => 'Proposal', 'final' => 'Proposal final']" :selected="'draft'" />
-    <x-field label="Dokumen (PDF/DOC/DOCX, maks 10 MB)" name="documents" type="file" />
+    @if ($submission)
+        <x-field label="Catatan perubahan untuk versi ini" name="change_note" type="textarea" />
+    @endif
+    <x-select label="Jenis dokumen yang diunggah" name="type" :options="['draft' => 'Draft (untuk bimbingan)', 'proposal' => 'Proposal', 'final' => 'Proposal final']" :selected="old('type', $submission?->latestProposalVersion?->documents?->first()?->type ?? 'draft')" />
+    <x-field label="Dokumen versi ini (PDF/DOC/DOCX, maks 10 MB)" name="documents" type="file" />
     @if ($submission?->documents->isNotEmpty())<div class="mb-4"><x-document-list :documents="$submission->documents" route="pkm.document.download" /></div>@endif
     <button class="btn btn-primary">Simpan</button>
 </form>

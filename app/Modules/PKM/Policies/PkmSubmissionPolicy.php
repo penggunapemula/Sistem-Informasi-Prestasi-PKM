@@ -12,6 +12,11 @@ class PkmSubmissionPolicy
     {
         return $user->isAdmin()
             || ($user->isDosen() && $s->team->isSupervisedBy($user))
+            || ($user->isDosen() && $s->status === PkmStatus::InternalSelection && $s->reviewerAssignments()
+                ->where('reviewer_id', $user->id)
+                ->where('is_active', true)
+                ->where('conflict_status', \App\Modules\PKM\Models\PkmReviewerAssignment::CONFLICT_NONE)
+                ->exists())
             || ($user->isMahasiswa() && $s->team->hasMember($user));
     }
 

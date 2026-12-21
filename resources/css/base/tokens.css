@@ -1,23 +1,22 @@
 /* ============================================================
    Token desain — Sistem Informasi Kemahasiswaan UNUD
-   Identitas SIMAK-NG: merah anggur, sidebar slate gelap, aksen oranye.
+   Identitas Udayana: biru langit, biru akademik, emas, navy, dan netral.
    Lapisan "kaca" (glass) ala iOS: permukaan translusen + blur + highlight tipis.
    ============================================================ */
 @theme {
     --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-    /* Utilitas Tailwind lama blue-* mengikuti warna merek (merah anggur). */
-    --color-blue-50: #fdf3f3;
-    --color-blue-100: #fbe1e2;
-    --color-blue-200: #f6c2c4;
-    --color-blue-300: #f0a3a6;
-    --color-blue-400: #e4686d;
-    --color-blue-500: #d8383f;
-    --color-blue-600: #bd232a;
-    --color-blue-700: #a3191f;
-    --color-blue-800: #85141a;
-    --color-blue-900: #5e0d10;
-    --color-blue-950: #3d0809;
+    --color-blue-50: #eef2fd;
+    --color-blue-100: #dbe4fb;
+    --color-blue-200: #c6d4f7;
+    --color-blue-300: #adc1f2;
+    --color-blue-400: #6c91e8;
+    --color-blue-500: #4a76e0;
+    --color-blue-600: #2b59d1;
+    --color-blue-700: #1d46b8;
+    --color-blue-800: #12338c;
+    --color-blue-900: #0a1f5c;
+    --color-blue-950: #06143d;
 
     --color-slate-50: #f7f8fa;
     --color-slate-100: #eef1f5;
@@ -35,28 +34,28 @@
     color-scheme: light;
 
     /* Merek */
-    --brand-950: #2f0709;
-    --brand-900: #5e0d10;
-    --brand-800: #85141a;
-    --brand-700: #a3191f;
-    --brand-600: #bd232a;
-    --brand-500: #d8383f;
-    --brand-300: #f0a3a6;
-    --brand-100: #fbe1e2;
-    --brand-50: #fdf3f3;
+    --brand-950: #06143d;
+    --brand-900: #0a1f5c;
+    --brand-800: #12338c;
+    --brand-700: #1d46b8;
+    --brand-600: #2b59d1;
+    --brand-500: #4a76e0;
+    --brand-300: #adc1f2;
+    --brand-100: #dbe4fb;
+    --brand-50: #eef2fd;
 
     /* Aksen SIMAK: oranye (garis atas kartu, banner) dan biru (tombol informasi) */
-    --amber: #f39c12;
-    --amber-soft: #fdf0d3;
+    --amber: #f2c200;
+    --amber-soft: #fbf4dd;
     --amber-ink: #6b4300;
     --sky: #0b73c4;
     --sky-soft: #e2effa;
 
     /* Slate: sidebar & teks judul. Nama --navy-* dipertahankan untuk kompatibilitas. */
-    --navy-950: #141c28;
-    --navy-900: #1c2634;
-    --navy-800: #2a3646;
-    --ink: #16202c;
+    --navy-950: #06143d;
+    --navy-900: #0a1f5c;
+    --navy-800: #12338c;
+    --ink: #243447;
 
     /* Alias lama */
     --blue-700: var(--brand-700);
@@ -70,14 +69,14 @@
     --gold-700: #8f5a00;
 
     /* Permukaan & teks */
-    --bg: #e8ecf2;
+    --bg: #f7f9fc;
     --surface: #ffffff;
     --surface-2: #f5f7fa;
-    --line: rgb(22 32 44 / .09);
+    --line: #e5eaf0;
     --line-strong: rgb(22 32 44 / .16);
-    --text: #1f2937;
-    --text-2: #3f4b5c;
-    --text-3: #647084;
+    --text: #243447;
+    --text-2: #44566b;
+    --text-3: #718096;
 
     /* Status */
     --success: #167a4c;
@@ -97,6 +96,9 @@
     --glass-edge: rgb(255 255 255 / .75);
     --blur: blur(22px) saturate(170%);
     --glass-shadow: 0 1px 0 rgb(255 255 255 / .9) inset, 0 10px 32px -10px rgb(40 20 28 / .16), 0 2px 6px -2px rgb(40 20 28 / .08);
+    --glass26: rgb(255 255 255 / .58);
+    --glass26-edge: rgb(255 255 255 / .72);
+    --glass26-blur: blur(26px) saturate(180%);
 
     /* Bentuk */
     --radius-sm: 10px;
@@ -104,14 +106,14 @@
     --radius-lg: 20px;
     --radius-xl: 26px;
     --shadow-sm: 0 1px 2px rgb(22 32 44 / .06);
-    --shadow: 0 12px 30px -12px rgb(40 20 28 / .28), 0 2px 6px rgb(40 20 28 / .06);
-    --shadow-lg: 0 28px 70px -20px rgb(20 10 16 / .5);
+    --shadow: 0 12px 30px -12px rgb(16 45 70 / .24), 0 2px 6px rgb(16 45 70 / .06);
+    --shadow-lg: 0 28px 70px -20px rgb(11 34 54 / .42);
 
     --sidebar-w: 268px;
     --sidebar-w-collapsed: 76px;
     --topbar-h: 64px;
     --bottom-nav-h: 4.6rem;
-    --focus: 0 0 0 4px rgb(189 35 42 / .22);
+    --focus: 0 0 0 4px rgb(36 126 170 / .18);
     --ease: cubic-bezier(.2, .8, .2, 1);
 
     /* Pola segitiga khas SIMAK pada header & hero */

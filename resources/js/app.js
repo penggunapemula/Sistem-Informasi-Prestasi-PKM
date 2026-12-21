@@ -82,6 +82,28 @@ document.querySelectorAll('.dropzone input[type="file"]').forEach((input) => inp
 
 root.classList.add('is-ready');
 
+// Rich text editor ringkas untuk CMS berita.
+document.querySelectorAll('[data-rich-editor]').forEach((editor) => {
+    const area = editor.querySelector('.rich-editor-area');
+    const hidden = editor.querySelector('textarea');
+    const sync = () => { hidden.value = area.innerHTML.trim(); };
+    area.addEventListener('input', sync);
+    editor.closest('form')?.addEventListener('submit', sync);
+    editor.querySelectorAll('[data-command]').forEach((button) => button.addEventListener('click', () => {
+        area.focus();
+        document.execCommand(button.dataset.command, false, button.dataset.value || null);
+        sync();
+    }));
+});
+
+// Navigasi publik responsif.
+const publicMenu = document.querySelector('[data-public-menu]');
+const publicNav = document.querySelector('[data-public-nav]');
+publicMenu?.addEventListener('click', () => {
+    const open = publicNav.classList.toggle('is-open');
+    publicMenu.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+
 // Pencarian kata kunci pada tabel (client-side) — tampil bila baris cukup banyak.
 document.querySelectorAll('[data-filterable]').forEach((wrap) => {
     const rows = [...wrap.querySelectorAll('tbody tr')].filter((r) => r.children.length > 1 || !r.querySelector('.empty'));
@@ -100,3 +122,28 @@ document.querySelectorAll('[data-filterable]').forEach((wrap) => {
     };
     input.addEventListener('input', apply);
 });
+
+// Kartu muncul halus saat digulir; angka statistik menghitung naik.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const countUp = (el) => {
+        const text = el.textContent.trim();
+        if (!/^\d+$/.test(text)) return;
+        const start = performance.now();
+        const step = (now) => {
+            const p = Math.max(0, Math.min((now - start) / 800, 1));
+            el.textContent = String(Math.round(Number(text) * (1 - (1 - p) ** 3)));
+            if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+    };
+    const seen = new IntersectionObserver((entries) => entries.forEach(({ isIntersecting, target }) => {
+        if (!isIntersecting) return;
+        target.classList.add('p-in');
+        target.querySelectorAll('.stat-value').forEach(countUp);
+        seen.unobserve(target);
+    }));
+    document.querySelectorAll('.card, .stat, .quick-access-card, .directorate-section-head').forEach((el) => {
+        el.classList.add('p-reveal');
+        seen.observe(el);
+    });
+}

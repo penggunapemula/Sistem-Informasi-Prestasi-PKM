@@ -27,11 +27,13 @@
 @import './pages/dashboard.css';
 @import './pages/admin.css';
 @import './pages/account.css';
+@import './pages/public.css';
 
 @import '../../app/Modules/Prestasi/Resources/css/prestasi.css';
 @import '../../app/Modules/PKM/Resources/css/pkm.css';
 @import '../../app/Modules/Chat/Resources/css/chat.css';
 @import '../../app/Modules/Chat/Resources/css/guidance.css';
+@import './polish.css';
 
 /* Tailwind v4 memindai Blade & PHP (kelas pada enum) agar utilitas yang dipakai tetap terbaca. */
 @source '../views/**/*.blade.php';

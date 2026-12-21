@@ -14,6 +14,7 @@ class DatabaseSeeder extends Seeder
             UserSeeder::class,
             AchievementCategorySeeder::class,
             AnnouncementSeeder::class,
+            DirectorateContentSeeder::class,
         ]);
     }
 }

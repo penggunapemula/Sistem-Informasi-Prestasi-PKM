@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Announcement extends Model
 {
-    protected $fillable = ['title', 'body', 'category', 'is_published', 'published_at', 'expires_at', 'created_by'];
+    protected $fillable = ['title', 'slug', 'announcement_number', 'excerpt', 'body', 'category', 'priority', 'attachment', 'external_url', 'is_published', 'published_at', 'expires_at', 'created_by'];
 
     protected function casts(): array
     {

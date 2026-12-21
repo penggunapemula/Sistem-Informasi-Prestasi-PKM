@@ -37,6 +37,9 @@ class DashboardService
                 'pkm' => PkmTeam::visibleTo($user)->count(),
                 'guidance' => GuidanceSession::where('student_id', $user->id)->where('status', 'scheduled')->where('scheduled_at', '>=', now())->count(),
             ],
+            'statusSummary' => Achievement::visibleTo($user)->get(['id', 'status'])
+                ->groupBy(fn ($a) => $a->status->value)
+                ->map(fn ($group) => ['status' => $group->first()->status, 'count' => $group->count()])->values(),
             'revisionAchievements' => Achievement::visibleTo($user)->whereIn('status', [AchievementStatus::RevisionLecturer->value, AchievementStatus::RevisionAdmin->value])->limit(4)->get(),
             'recentAchievements' => Achievement::visibleTo($user)->latest('updated_at')->limit(4)->get(),
             'activities' => ActivityLog::where('user_id', $user->id)->latest('id')->limit(6)->get(),

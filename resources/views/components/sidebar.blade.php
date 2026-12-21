@@ -2,8 +2,7 @@
 @php($me = auth()->user())
 <aside class="sidebar" id="sidebar" aria-label="Navigasi utama">
     <a href="{{ route('dashboard') }}" class="sidebar-brand">
-        <span class="brand-mark">UN</span>
-        <span class="brand-text"><strong>KEMAHASISWAAN</strong><span>Universitas Udayana</span></span>
+        <x-brand />
     </a>
     <nav class="sidebar-nav">
         @foreach ($groups as $group)

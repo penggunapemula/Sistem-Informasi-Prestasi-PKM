@@ -5,6 +5,7 @@
 @php($profile = $user->studentProfile)
 @php($tz = config('kemahasiswaan.timezone'))
 <section class="hero">
+    <span class="p-avatar" aria-hidden="true">{{ \Illuminate\Support\Str::of($user->name)->explode(' ')->take(2)->map(fn ($w) => mb_strtoupper(mb_substr($w, 0, 1)))->implode('') }}</span>
     <div class="hero-greet">
         <span class="hero-kicker">{{ $greeting }}</span>
         <h1>{{ \Illuminate\Support\Str::of($user->name)->explode(' ')->first() }}</h1>
@@ -43,6 +44,23 @@
     <a href="{{ route('pkm.mahasiswa.index') }}" class="stat"><div class="stat-top">Tim PKM <x-icon name="flask" /></div><div class="stat-value">{{ $stats['pkm'] }}</div><div class="stat-note">tim diikuti</div></a>
     <a href="{{ route('guidance.index') }}" class="stat"><div class="stat-top">Bimbingan <x-icon name="calendar" /></div><div class="stat-value">{{ $stats['guidance'] }}</div><div class="stat-note">terjadwal</div></a>
 </div>
+
+@if ($stats['achievements'] > 0)
+    @php($percent = (int) round($stats['published'] / $stats['achievements'] * 100))
+    <section class="card p-progress">
+        <div class="p-ring" style="--p: {{ $percent }}" role="img" aria-label="{{ $percent }}% prestasi dipublikasikan"><strong>{{ $percent }}%</strong><small>terpublikasi</small></div>
+        <div class="p-bars">
+            <div class="card-title">Progres prestasi Anda</div>
+            @foreach ($statusSummary as $row)
+                <div class="p-bar">
+                    <x-status-badge :status="$row['status']" />
+                    <span class="p-track"><i style="width: {{ $row['count'] / $stats['achievements'] * 100 }}%"></i></span>
+                    <b>{{ $row['count'] }}</b>
+                </div>
+            @endforeach
+        </div>
+    </section>
+@endif
 
 <div class="dash-grid">
     <div class="dash-col">

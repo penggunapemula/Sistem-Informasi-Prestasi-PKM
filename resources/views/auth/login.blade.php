@@ -8,8 +8,8 @@
 <form method="POST" action="{{ route('login.attempt') }}" data-loading-form>
     @csrf
     <div class="field">
-        <label class="field-label" for="email">Email</label>
-        <input class="input" id="email" name="email" type="email" value="{{ old('email') }}" autocomplete="username" required autofocus placeholder="nama@unud.ac.id">
+        <label class="field-label" for="email">NIM atau email</label>
+        <input class="input" id="email" name="email" type="text" value="{{ old('email') }}" autocomplete="username" required autofocus placeholder="NIM atau nama@unud.ac.id">
     </div>
     <div class="field">
         <label class="field-label" for="password">Kata sandi</label>

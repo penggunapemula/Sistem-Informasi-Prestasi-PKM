@@ -4,6 +4,7 @@
 @section('content')
 @php $adminId = \App\Models\User::role(\App\Enums\UserRole::Admin)->where('is_active', true)->value('id'); @endphp
 <div class="mb-4 flex flex-wrap gap-2">
+    <a href="{{ route('pkm.monitoring.show', $submission) }}" class="btn btn-secondary btn-sm">Pembinaan & Monev</a>
     @can('update', $submission)<a href="{{ route('pkm.mahasiswa.submission.edit', $submission) }}" class="btn btn-secondary btn-sm">Ubah / unggah dokumen</a>@endcan
     @can('submit', $submission)
         <form method="POST" action="{{ route('pkm.mahasiswa.submission.submit', $submission) }}">@csrf

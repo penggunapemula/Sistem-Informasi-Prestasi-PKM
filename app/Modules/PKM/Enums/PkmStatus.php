@@ -13,6 +13,7 @@ enum PkmStatus: string
     case RejectedAdmin = 'rejected_admin';
     case InternalSelection = 'internal_selection';
     case FailedInternal = 'failed_internal';
+    case ReadyToSubmit = 'ready_to_submit';
     case WaitingExternal = 'waiting_external';
     case Funded = 'funded';
     case NotFunded = 'not_funded';
@@ -29,6 +30,7 @@ enum PkmStatus: string
             self::RejectedAdmin => 'Ditolak Admin',
             self::InternalSelection => 'Seleksi Internal Kampus',
             self::FailedInternal => 'Tidak Lolos Seleksi Internal',
+            self::ReadyToSubmit => 'Siap Diajukan Nasional',
             self::WaitingExternal => 'Menunggu Hasil Seleksi Eksternal',
             self::Funded => 'Lolos / Didanai',
             self::NotFunded => 'Tidak Lolos / Tidak Didanai',
@@ -39,7 +41,7 @@ enum PkmStatus: string
     {
         return match ($this) {
             self::Draft => 'badge-neutral',
-            self::WaitingLecturer, self::WaitingAdmin, self::InternalSelection, self::WaitingExternal => 'badge-info',
+            self::WaitingLecturer, self::WaitingAdmin, self::InternalSelection, self::ReadyToSubmit, self::WaitingExternal => 'badge-info',
             self::RevisionLecturer, self::RevisionAdmin => 'badge-warning',
             self::RejectedLecturer, self::RejectedAdmin, self::FailedInternal, self::NotFunded => 'badge-danger',
             self::Funded => 'badge-success',

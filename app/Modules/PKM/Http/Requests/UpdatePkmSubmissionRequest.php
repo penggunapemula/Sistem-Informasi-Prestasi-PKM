@@ -4,5 +4,10 @@ namespace App\Modules\PKM\Http\Requests;
 
 class UpdatePkmSubmissionRequest extends StorePkmSubmissionRequest
 {
-    // Otorisasi per-data dilakukan oleh PkmSubmissionPolicy di controller.
+    public function rules(): array
+    {
+        return parent::rules() + [
+            'change_note' => ['required', 'string', 'max:1000'],
+        ];
+    }
 }

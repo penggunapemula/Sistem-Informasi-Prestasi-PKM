@@ -2,17 +2,14 @@
 @section('title', 'Beranda')
 @section('content')
 <section class="pub-hero">
-    <span class="badge badge-gold">UNIVERSITAS UDAYANA</span>
     <h1>Satu pintu layanan kemahasiswaan.</h1>
-    <p>Ajukan layanan administrasi, pantau informasi kemahasiswaan, serta akses layanan akademik dalam satu platform yang praktis dan terintegrasi.</p>
-    <div class="row">
-        <a class="btn btn-gold" href="{{ route('login') }}">Masuk ke aplikasi</a>
-    </div>
+    <p>Kelola prestasi dan PKM, jadwalkan bimbingan, serta berkonsultasi dengan dosen pembimbing — dalam satu aplikasi Universitas Udayana.</p>
+    <div class="row"><a class="btn btn-light" href="{{ config('simak.mode') === 'simak' ? config('simak.portal_url') : route('login') }}">{{ config('simak.mode') === 'simak' ? 'Buka lewat SIMAK-NG' : 'Masuk ke aplikasi' }}</a><a class="btn btn-glass" href="{{ route('prestasi.public.index') }}">Lihat galeri prestasi</a></div>
 </section>
 <div class="pub-features">
-    <div class="pub-feature"><x-icon name="mail" /><h3>Layanan Administrasi</h3><p>Akses informasi dan layanan administrasi kemahasiswaan melalui satu pintu.</p></div>
-    <div class="pub-feature"><x-icon name="shield" /><h3>Layanan Terintegrasi</h3><p>Informasi layanan disusun agar lebih mudah diakses oleh civitas akademika.</p></div>
-    <div class="pub-feature"><x-icon name="trophy" /><h3>Informasi Prestasi</h3><p>Temukan informasi terkait pencapaian dan kegiatan prestasi mahasiswa.</p></div>
-    <div class="pub-feature"><x-icon name="graduation" /><h3>Program Kemahasiswaan</h3><p>Dapatkan informasi program dan aktivitas kemahasiswaan Universitas Udayana.</p></div>
+    <div class="pub-feature"><x-icon name="trophy" /><h3>Pengajuan Prestasi</h3><p>Unggah bukti prestasi, lalu pantau verifikasi dosen pembimbing dan admin.</p></div>
+    <div class="pub-feature"><x-icon name="flask" /><h3>Program PKM</h3><p>Bentuk tim, pilih dosen sesuai skema dan fakultas, lalu ajukan proposal.</p></div>
+    <div class="pub-feature"><x-icon name="calendar" /><h3>Jadwal Bimbingan</h3><p>Ajukan jadwal bimbingan dan simpan catatan hasilnya dalam logbook.</p></div>
+    <a class="pub-feature" href="{{ route('prestasi.public.index') }}"><x-icon name="image" /><h3>Galeri Prestasi</h3><p>Prestasi mahasiswa yang telah diverifikasi dan dipublikasikan.</p></a>
 </div>
 @endsection

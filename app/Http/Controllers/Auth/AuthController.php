@@ -13,11 +13,13 @@ class AuthController extends Controller
 {
     public function showLogin()
     {
-        return view('auth.login');
+        return view(config('simak.mode') === 'simak' ? 'auth.simak-required' : 'auth.login');
     }
 
     public function login(Request $request)
     {
+        abort_if(config('simak.mode') === 'simak', 404); // login dikelola SIMAK-NG
+
         $credentials = $request->validate(['email' => ['required', 'email'], 'password' => ['required', 'string']]);
 
         // Pembatasan percobaan masuk (per email + IP) untuk mencegah tebak kata sandi.
@@ -35,7 +37,7 @@ class AuthController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('home'));
+        return redirect()->intended(route(Auth::user()->role->dashboardRoute()));
     }
 
     public function logout(Request $request)
@@ -44,6 +46,7 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('login');
+        // Dalam mode SIMAK, sesi utama ada di SIMAK-NG: kembali ke portal.
+        return config('simak.mode') === 'simak' ? redirect()->away(config('simak.portal_url')) : redirect()->route('login');
     }
 }

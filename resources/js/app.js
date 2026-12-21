@@ -2,7 +2,7 @@ import './bootstrap';
 
 /**
  * Perilaku global kerangka aplikasi: sidebar, dropdown, toast, modal, konfirmasi, loading state.
- * Perilaku khusus halaman berada di resources/js/pages/ dan resources/js/modules/.
+ * Skrip khusus modul berada di app/Modules/<Modul>/Resources/js.
  */
 const root = document.body;
 const shell = document.getElementById('shell');
@@ -20,6 +20,9 @@ document.querySelectorAll('[data-nav-toggle]').forEach((btn) => btn.addEventList
         shell.classList.toggle('nav-open');
     }
 }));
+// Drawer: tutup dengan Esc atau saat menu dipilih.
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') shell?.classList.remove('nav-open'); });
+document.querySelectorAll('.sidebar .nav-link').forEach((a) => a.addEventListener('click', () => shell.classList.remove('nav-open')));
 document.querySelectorAll('[data-nav-close]').forEach((el) => el.addEventListener('click', () => shell.classList.remove('nav-open')));
 
 // Dropdown <details>: tutup saat klik di luar atau menekan Esc.
@@ -78,3 +81,22 @@ document.querySelectorAll('.dropzone input[type="file"]').forEach((input) => inp
 }));
 
 root.classList.add('is-ready');
+
+// Pencarian kata kunci pada tabel (client-side) — tampil bila baris cukup banyak.
+document.querySelectorAll('[data-filterable]').forEach((wrap) => {
+    const rows = [...wrap.querySelectorAll('tbody tr')].filter((r) => r.children.length > 1 || !r.querySelector('.empty'));
+    if (rows.length < 6) return;
+    const tools = document.createElement('div');
+    tools.className = 'table-tools';
+    tools.innerHTML = '<input type="search" class="input" placeholder="Cari di tabel…" aria-label="Cari di tabel"><span class="count"></span>';
+    wrap.before(tools);
+    const input = tools.querySelector('input');
+    const count = tools.querySelector('.count');
+    const apply = () => {
+        const q = input.value.trim().toLowerCase();
+        let shown = 0;
+        rows.forEach((r) => { const hit = !q || r.textContent.toLowerCase().includes(q); r.classList.toggle('is-filtered-out', !hit); if (hit) shown++; });
+        count.textContent = q ? `${shown} dari ${rows.length} baris` : '';
+    };
+    input.addEventListener('input', apply);
+});

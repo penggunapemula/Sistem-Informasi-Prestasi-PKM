@@ -1,17 +1,39 @@
+/*
+ * Entri gaya tunggal. Urutan impor = urutan kaskade.
+ *
+ *   base/        token desain & reset
+ *   layout/      kerangka: shell (sidebar, header, bottom-nav), auth, halaman publik
+ *   components/  komponen UI yang dipakai lintas halaman dan modul
+ *   pages/       gaya khusus halaman lintas modul (dashboard, laporan, dst.)
+ *   modul        gaya milik tiap modul berada di app/Modules/<Modul>/Resources/css
+ */
 @import 'tailwindcss';
-@import './base/tokens.css';
-@import './base/components.css';
-@import './base/layout.css';
 
-/* Tailwind v4 memindai Blade, PHP (kelas pada enum), dan JS agar utilitas lama tetap terbaca. */
+@import './base/tokens.css';
+@import './base/reset.css';
+
+@import './layout/shell.css';
+@import './layout/auth.css';
+@import './layout/public.css';
+
+@import './components/buttons.css';
+@import './components/surfaces.css';
+@import './components/forms.css';
+@import './components/tables.css';
+@import './components/feedback.css';
+@import './components/overlays.css';
+@import './components/misc.css';
+
+@import './pages/dashboard.css';
+@import './pages/admin.css';
+@import './pages/account.css';
+
+@import '../../app/Modules/Prestasi/Resources/css/prestasi.css';
+@import '../../app/Modules/PKM/Resources/css/pkm.css';
+@import '../../app/Modules/Chat/Resources/css/chat.css';
+@import '../../app/Modules/Chat/Resources/css/guidance.css';
+
+/* Tailwind v4 memindai Blade & PHP (kelas pada enum) agar utilitas yang dipakai tetap terbaca. */
 @source '../views/**/*.blade.php';
 @source '../../app/**/*.php';
 @source '../js/**/*.js';
-
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: 15px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
-a { color: inherit; }
-img, svg { max-width: 100%; }
-::selection { background: var(--blue-100); }
-:focus-visible { outline: none; box-shadow: var(--focus); border-radius: 4px; }
-h1, h2, h3, h4 { margin: 0; }

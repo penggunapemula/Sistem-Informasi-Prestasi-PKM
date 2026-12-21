@@ -1,0 +1,30 @@
+/* Halaman publik: navigasi atas, hero beranda, galeri. */
+.public { position: relative; }
+.pub-nav, .pub-main, .pub-foot { position: relative; z-index: 1; }
+.pub-nav { position: sticky; top: 0; z-index: 30; background: var(--pattern) right center / auto 100% no-repeat, linear-gradient(95deg, rgb(120 15 21 / .96), rgb(176 28 36 / .94));
+    backdrop-filter: blur(20px) saturate(160%); -webkit-backdrop-filter: blur(20px) saturate(160%); box-shadow: 0 1px 0 rgb(255 255 255 / .12) inset, 0 8px 24px -12px rgb(94 13 16 / .6); }
+.pub-nav-in { display: flex; align-items: center; justify-content: space-between; gap: 1rem; max-width: 1180px; margin: 0 auto; padding: .75rem 1.2rem; }
+.pub-brand { display: flex; align-items: center; gap: .7rem; color: #fff; text-decoration: none; }
+.pub-brand .brand-mark { width: 2.2rem; height: 2.2rem; border-radius: 11px; }
+.pub-brand strong { display: block; font-family: Georgia, 'Times New Roman', serif; font-size: .98rem; letter-spacing: .05em; line-height: 1.1; }
+.pub-brand small { font-size: .7rem; color: #f3bcbe; }
+.pub-nav nav { display: flex; align-items: center; gap: 1.2rem; }
+.pub-nav nav a:not(.btn) { color: #ffe3e4; font-size: .86rem; font-weight: 600; text-decoration: none; }
+.pub-nav nav a:not(.btn):hover, .pub-nav nav a.is-active { color: #fff; }
+.pub-main { max-width: 1180px; margin: 0 auto; padding: 2rem 1.2rem 3rem; min-height: 60vh; }
+.pub-foot { padding: 1.4rem; text-align: center; font-size: .78rem; color: var(--text-3); border-top: 1px solid var(--line); background: var(--glass); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); }
+.pub-hero { position: relative; overflow: hidden; padding: 4rem 2.4rem; margin-bottom: 1.6rem; border-radius: var(--radius-xl); color: #fff;
+    background: var(--pattern) right bottom / auto 100% no-repeat, linear-gradient(105deg, var(--brand-950), var(--brand-800) 55%, var(--brand-600)); box-shadow: var(--shadow); }
+.pub-hero::after { content: ''; position: absolute; right: -6rem; top: -7rem; width: 22rem; height: 22rem; border-radius: 50%; background: radial-gradient(circle at 35% 35%, rgb(243 156 18 / .55), rgb(243 156 18 / 0) 70%); pointer-events: none; }
+.pub-hero > * { position: relative; z-index: 1; }
+.pub-hero h1 { max-width: 18ch; font-size: 2.6rem; font-weight: 800; line-height: 1.1; letter-spacing: -.03em; }
+.pub-hero p { max-width: 52ch; margin: 1rem 0 1.8rem; color: #ffd9da; }
+.pub-features { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
+.pub-feature { display: block; padding: 1.4rem; text-decoration: none; background: var(--glass); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); border: 1px solid var(--glass-edge); border-radius: var(--radius-lg); box-shadow: var(--glass-shadow); transition: transform .25s var(--ease), box-shadow .25s; }
+a.pub-feature:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.pub-feature svg { box-sizing: content-box; width: 1.4rem; height: 1.4rem; padding: .6rem; margin-bottom: .8rem; border-radius: 14px; background: var(--brand-50); color: var(--brand-700); }
+.pub-feature h3 { font-size: .98rem; font-weight: 800; margin-bottom: .3rem; color: var(--ink); }
+.pub-feature p { margin: 0; font-size: .84rem; color: var(--text-3); }
+@media (max-width: 640px) { .pub-nav nav a:not(.btn) { display: none; } .pub-hero { padding: 2.4rem 1.4rem; border-radius: 22px; } .pub-hero h1 { font-size: 1.8rem; } }
+.public { display: flex; flex-direction: column; min-height: 100vh; }
+.pub-main { flex: 1; width: 100%; }

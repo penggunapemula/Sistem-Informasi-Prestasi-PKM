@@ -1,0 +1,23 @@
+/* Halaman Admin: grafik, tabel pengelolaan, laporan. */
+.chart-bars { display: flex; align-items: flex-end; gap: .9rem; height: 12rem; padding: 1.2rem 1.5rem .6rem; }
+.bar { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: .4rem; }
+.bar-pair { display: flex; align-items: flex-end; justify-content: center; gap: 4px; width: 100%; flex: 1; }
+.bar-pair i { display: block; width: 100%; max-width: 1.6rem; min-height: 4px; border-radius: 8px 8px 3px 3px; transition: height .4s var(--ease); }
+.k1 { background: linear-gradient(180deg, var(--brand-500), var(--brand-700)); }
+.k2 { background: linear-gradient(180deg, #ffbe4a, var(--amber)); }
+.bar span { font-size: .72rem; color: var(--text-3); }
+.split { display: flex; height: .55rem; border-radius: 999px; overflow: hidden; background: var(--neutral-bg); min-width: 6rem; }
+.split i { display: block; height: 100%; }
+.split .d { background: linear-gradient(90deg, #23a066, var(--success)); }
+.attention-list { list-style: none; margin: 0; padding: 0; }
+.attention-list li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .85rem 1.5rem; border-bottom: 1px solid var(--line); font-size: .86rem; }
+.attention-list li:last-child { border-bottom: 0; }
+.attention-list .n { min-width: 2rem; padding: .1rem .6rem; border-radius: 999px; background: var(--warning-bg); color: var(--warning); font-weight: 800; text-align: center; }
+.attention-list .n.zero { background: var(--neutral-bg); color: var(--text-3); }
+.report-filter { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: .8rem; align-items: end; padding: 1.2rem 1.5rem; }
+.report-filter .field { margin: 0; }
+.bar-row { display: grid; grid-template-columns: minmax(7rem, 14rem) 1fr 3rem; gap: .8rem; align-items: center; padding: .55rem 1.5rem; font-size: .84rem; }
+.bar-track { height: .6rem; border-radius: 999px; background: var(--neutral-bg); overflow: hidden; }
+.bar-track i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--brand-500), var(--brand-700)); }
+.bar-row b { text-align: right; color: var(--ink); }
+@media (max-width: 640px) { .bar-row { grid-template-columns: 1fr 3rem; } .bar-row .bar-track { grid-column: 1 / -1; order: 3; } }

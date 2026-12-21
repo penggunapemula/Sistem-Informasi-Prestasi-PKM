@@ -1,11 +1,12 @@
 /* ============================================================
-   Design tokens — Sistem Informasi Kemahasiswaan UNUD
-   Palet: navy + biru, abu-abu hangat, aksen emas secukupnya.
+   Token desain — Sistem Informasi Kemahasiswaan UNUD
+   Identitas SIMAK-NG: merah anggur, sidebar slate gelap, aksen oranye.
+   Lapisan "kaca" (glass) ala iOS: permukaan translusen + blur + highlight tipis.
    ============================================================ */
 @theme {
-    --font-sans: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-    /* Warna utama: merah anggur (identitas SIMAK UNUD). Utilitas Tailwind lama blue-* ikut berganti. */
+    /* Utilitas Tailwind lama blue-* mengikuti warna merek (merah anggur). */
     --color-blue-50: #fdf3f3;
     --color-blue-100: #fbe1e2;
     --color-blue-200: #f6c2c4;
@@ -18,7 +19,6 @@
     --color-blue-900: #5e0d10;
     --color-blue-950: #3d0809;
 
-    /* Abu-abu hangat menggantikan slate bawaan */
     --color-slate-50: #f7f8fa;
     --color-slate-100: #eef1f5;
     --color-slate-200: #e1e5ec;
@@ -29,15 +29,13 @@
     --color-slate-700: #3d4859;
     --color-slate-800: #27313f;
     --color-slate-900: #1d2939;
-
-    --color-gold-100: #f8f0d4;
-    --color-gold-500: #c9a227;
-    --color-gold-700: #8f7116;
 }
 
 :root {
-    /* Merah anggur — header, aksi utama, penanda aktif */
-    --brand-950: #3d0809;
+    color-scheme: light;
+
+    /* Merek */
+    --brand-950: #2f0709;
     --brand-900: #5e0d10;
     --brand-800: #85141a;
     --brand-700: #a3191f;
@@ -47,55 +45,83 @@
     --brand-100: #fbe1e2;
     --brand-50: #fdf3f3;
 
-    /* Slate — sidebar, teks judul. (Nama --navy-* dipertahankan agar CSS lama tetap bekerja.) */
-    --navy-950: #1a2433;
-    --navy-900: #1d2939;
-    --navy-800: #2b3a4f;
-    --ink: #1d2939;
+    /* Aksen SIMAK: oranye (garis atas kartu, banner) dan biru (tombol informasi) */
+    --amber: #f39c12;
+    --amber-soft: #fdf0d3;
+    --amber-ink: #6b4300;
+    --sky: #0b73c4;
+    --sky-soft: #e2effa;
 
-    /* Alias: seluruh "biru" aksen pada CSS halaman kini mengikuti merek */
+    /* Slate: sidebar & teks judul. Nama --navy-* dipertahankan untuk kompatibilitas. */
+    --navy-950: #141c28;
+    --navy-900: #1c2634;
+    --navy-800: #2a3646;
+    --ink: #16202c;
+
+    /* Alias lama */
     --blue-700: var(--brand-700);
     --blue-600: var(--brand-600);
     --blue-500: var(--brand-500);
     --blue-300: var(--brand-300);
     --blue-100: var(--brand-100);
     --blue-50: var(--brand-50);
-    --gold: #e0a82e;
-    --gold-soft: #fbf0d0;
-    --gold-700: #8f6a0c;
+    --gold: var(--amber);
+    --gold-soft: var(--amber-soft);
+    --gold-700: #8f5a00;
 
-    --bg: #eceff4;
+    /* Permukaan & teks */
+    --bg: #e8ecf2;
     --surface: #ffffff;
-    --surface-2: #f7f8fa;
-    --line: #e1e5ec;
-    --line-strong: #cdd3dd;
+    --surface-2: #f5f7fa;
+    --line: rgb(22 32 44 / .09);
+    --line-strong: rgb(22 32 44 / .16);
     --text: #1f2937;
-    --text-2: #475467;
-    --text-3: #7a8494;
+    --text-2: #3f4b5c;
+    --text-3: #647084;
 
-    --success: #1f8a5b;
-    --success-bg: #e4f4ec;
-    --warning: #b45309;
-    --warning-bg: #fef3d7;
-    --danger: #d32f2f;
-    --danger-bg: #fdeaea;
-    --info: #1d5fd6;
-    --info-bg: #e4edfc;
-    --neutral: #566174;
-    --neutral-bg: #eaedf2;
+    /* Status */
+    --success: #167a4c;
+    --success-bg: #ddf3e7;
+    --warning: #a85d00;
+    --warning-bg: #fdecc8;
+    --danger: #c62828;
+    --danger-bg: #fde4e2;
+    --info: #1559b8;
+    --info-bg: #e0ebfb;
+    --neutral: #4b586b;
+    --neutral-bg: #e6eaf0;
 
-    --radius-sm: 6px;
-    --radius: 9px;
-    --radius-lg: 12px;
-    --shadow-sm: 0 1px 2px rgb(16 24 40 / .06);
-    --shadow: 0 4px 14px rgb(16 24 40 / .08), 0 1px 3px rgb(16 24 40 / .06);
-    --shadow-lg: 0 16px 40px rgb(16 24 40 / .22);
+    /* Kaca */
+    --glass: rgb(255 255 255 / .70);
+    --glass-strong: rgb(255 255 255 / .86);
+    --glass-edge: rgb(255 255 255 / .75);
+    --blur: blur(22px) saturate(170%);
+    --glass-shadow: 0 1px 0 rgb(255 255 255 / .9) inset, 0 10px 32px -10px rgb(40 20 28 / .16), 0 2px 6px -2px rgb(40 20 28 / .08);
 
-    --sidebar-w: 260px;
-    --sidebar-w-collapsed: 72px;
-    --topbar-h: 62px;
-    --focus: 0 0 0 3px rgb(189 35 42 / .25);
+    /* Bentuk */
+    --radius-sm: 10px;
+    --radius: 14px;
+    --radius-lg: 20px;
+    --radius-xl: 26px;
+    --shadow-sm: 0 1px 2px rgb(22 32 44 / .06);
+    --shadow: 0 12px 30px -12px rgb(40 20 28 / .28), 0 2px 6px rgb(40 20 28 / .06);
+    --shadow-lg: 0 28px 70px -20px rgb(20 10 16 / .5);
 
-    /* Pola segitiga ala SIMAK pada header & hero */
-    --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='120' viewBox='0 0 520 120'%3E%3Cg fill='%23000' fill-opacity='.14'%3E%3Cpolygon points='60,120 120,10 180,120'/%3E%3Cpolygon points='250,120 300,40 350,120'/%3E%3Cpolygon points='420,120 470,0 520,120'/%3E%3C/g%3E%3Cg fill='%23fff' fill-opacity='.05'%3E%3Cpolygon points='0,120 40,50 80,120'/%3E%3Cpolygon points='170,120 230,20 290,120'/%3E%3Cpolygon points='340,120 390,60 440,120'/%3E%3C/g%3E%3C/svg%3E");
+    --sidebar-w: 268px;
+    --sidebar-w-collapsed: 76px;
+    --topbar-h: 64px;
+    --bottom-nav-h: 4.6rem;
+    --focus: 0 0 0 4px rgb(189 35 42 / .22);
+    --ease: cubic-bezier(.2, .8, .2, 1);
+
+    /* Pola segitiga khas SIMAK pada header & hero */
+    --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='120' viewBox='0 0 520 120'%3E%3Cg fill='%23000' fill-opacity='.13'%3E%3Cpolygon points='60,120 120,10 180,120'/%3E%3Cpolygon points='250,120 300,40 350,120'/%3E%3Cpolygon points='420,120 470,0 520,120'/%3E%3C/g%3E%3Cg fill='%23fff' fill-opacity='.05'%3E%3Cpolygon points='0,120 40,50 80,120'/%3E%3Cpolygon points='180,120 215,60 250,120'/%3E%3Cpolygon points='350,120 385,70 420,120'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Perangkat tanpa dukungan blur, atau pengguna yang meminta transparansi dikurangi: permukaan solid. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    :root { --glass: rgb(255 255 255 / .96); --glass-strong: #fff; }
+}
+@media (prefers-reduced-transparency: reduce) {
+    :root { --glass: rgb(255 255 255 / .97); --glass-strong: #fff; --blur: none; }
 }

@@ -1,9 +1,7 @@
 @extends('layouts.auth')
-@section('title', 'Login')
+@section('page', 'login')
 @section('content')
-@if (session('status'))
-    <div class="alert alert-success" role="status">{{ session('status') }}</div>
-@endif
+<x-alert />
 @if ($errors->any())
     <div class="alert alert-danger" role="alert"><x-icon name="alert" /><div>{{ $errors->first() }}</div></div>
 @endif

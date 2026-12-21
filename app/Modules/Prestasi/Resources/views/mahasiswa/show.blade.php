@@ -2,6 +2,7 @@
 @section('title', 'Detail Prestasi')
 @section('breadcrumb')<x-breadcrumb :items="['Prestasi' => route('prestasi.mahasiswa.index'), 'Detail' => null]" />@endsection
 @section('content')
+<x-stage-track :status="$achievement->status" type="prestasi" />
 @php $adminId = \App\Models\User::role(\App\Enums\UserRole::Admin)->where('is_active', true)->value('id'); @endphp
 <div class="mb-4 flex flex-wrap gap-2">
     @can('update', $achievement)<a href="{{ route('prestasi.mahasiswa.edit', $achievement) }}" class="btn btn-secondary btn-sm">Ubah data</a>@endcan

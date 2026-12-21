@@ -23,6 +23,7 @@ class CompetitionRegistration extends Model
     protected $guarded = ['id'];
     protected $casts = ['history' => 'array'];
 
+    public function reviews() { return $this->hasMany(CompetitionReview::class); }
     public function competition() { return $this->belongsTo(Competition::class); }
     public function user() { return $this->belongsTo(User::class); }
 }

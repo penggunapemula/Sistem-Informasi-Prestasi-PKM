@@ -46,6 +46,10 @@ Route::middleware('auth')->prefix('kompetisi')->name('competitions.')->group(fun
     $c = \App\Http\Controllers\CompetitionController::class;
     Route::get('/', [$c, 'index'])->name('index');
     Route::get('/berkas/{registration}', [$c, 'file'])->name('file');
+    $rv = \App\Http\Controllers\CompetitionReviewController::class;
+    Route::get('/review', [$rv, 'index'])->middleware('role:dosen')->name('reviews');
+    Route::post('/review/{review}', [$rv, 'submit'])->middleware('role:dosen')->name('reviews.submit');
+    Route::post('/reviewer/{registration}', [$rv, 'assign'])->middleware('role:admin')->name('reviews.assign');
     Route::middleware('role:mahasiswa')->group(function () use ($c) {
         Route::post('/{competition}/daftar', [$c, 'register'])->name('register');
         Route::get('/portofolio', [$c, 'portfolio'])->name('portfolio');

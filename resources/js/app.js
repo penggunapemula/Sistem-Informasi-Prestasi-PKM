@@ -188,3 +188,17 @@ addEventListener('scroll', () => {
 }, { passive: true });
 
 document.querySelector('[data-cmdk-open]')?.addEventListener('click', () => document.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true })));
+
+// Landing: saring kalender kompetisi.
+document.querySelectorAll('[data-filter]').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-filter]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll('[data-mode]').forEach((c) => { c.hidden = b.dataset.filter !== '' && c.dataset.mode !== b.dataset.filter; });
+}));
+
+// Status memuat pada tombol kirim.
+document.addEventListener('submit', (e) => {
+    const b = e.submitter;
+    // Ditunda agar name/value tombol tetap terkirim dan validasi lain sempat membatalkan.
+    if (b && e.target.method !== 'dialog') setTimeout(() => { if (!e.defaultPrevented) b.setAttribute('aria-busy', 'true'); });
+});
+addEventListener('pageshow', () => document.querySelectorAll('[aria-busy]').forEach((b) => b.removeAttribute('aria-busy')));

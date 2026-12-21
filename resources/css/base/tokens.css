@@ -4,7 +4,7 @@
    Lapisan "kaca" (glass) ala iOS: permukaan translusen + blur + highlight tipis.
    ============================================================ */
 @theme {
-    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-sans: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
 
     --color-blue-50: #eef2fd;
     --color-blue-100: #dbe4fb;
@@ -34,13 +34,13 @@
     color-scheme: light;
 
     /* Merek */
-    --brand-950: #06143d;
-    --brand-900: #0a1f5c;
-    --brand-800: #12338c;
-    --brand-700: #1d46b8;
-    --brand-600: #2b59d1;
-    --brand-500: #4a76e0;
-    --brand-300: #adc1f2;
+    --brand-950: #0b1f45;
+    --brand-900: #102957;
+    --brand-800: #18396f;
+    --brand-700: #1746a2;
+    --brand-600: #285dc2;
+    --brand-500: #285dc2;
+    --brand-300: #7195d9;
     --brand-100: #dbe4fb;
     --brand-50: #eef2fd;
 
@@ -69,14 +69,14 @@
     --gold-700: #8f5a00;
 
     /* Permukaan & teks */
-    --bg: #f7f9fc;
+    --bg: #f5f7fb;
     --surface: #ffffff;
     --surface-2: #f5f7fa;
     --line: #e5eaf0;
     --line-strong: rgb(22 32 44 / .16);
-    --text: #243447;
-    --text-2: #44566b;
-    --text-3: #718096;
+    --text: #17263d;
+    --text-2: #40516b;
+    --text-3: #5f6c85;
 
     /* Status */
     --success: #167a4c;
@@ -101,15 +101,15 @@
     --glass26-blur: blur(26px) saturate(180%);
 
     /* Bentuk */
-    --radius-sm: 10px;
-    --radius: 14px;
-    --radius-lg: 20px;
-    --radius-xl: 26px;
+    --radius-sm: 8px;
+    --radius: 12px;
+    --radius-lg: 18px;
+    --radius-xl: 24px;
     --shadow-sm: 0 1px 2px rgb(22 32 44 / .06);
     --shadow: 0 12px 30px -12px rgb(16 45 70 / .24), 0 2px 6px rgb(16 45 70 / .06);
     --shadow-lg: 0 28px 70px -20px rgb(11 34 54 / .42);
 
-    --sidebar-w: 268px;
+    --sidebar-w: 248px;
     --sidebar-w-collapsed: 76px;
     --topbar-h: 64px;
     --bottom-nav-h: 4.6rem;

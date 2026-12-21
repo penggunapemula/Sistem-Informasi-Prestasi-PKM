@@ -1,20 +1,7 @@
 <?php $__env->startSection('title', 'Beranda'); ?>
 <?php $__env->startSection('content'); ?>
 <?php ($banner = $banners->first()); ?>
-<section class="directorate-hero">
-    <?php if($banner?->image): ?><img class="directorate-hero-image" src="<?php echo e(asset('storage/'.$banner->image)); ?>" alt=""><?php endif; ?>
-    <div class="directorate-hero-overlay"></div>
-    <div class="directorate-hero-content">
-        <span class="directorate-eyebrow">Universitas Udayana</span>
-        <h1><?php echo e($banner?->title ?? 'Direktorat Kemahasiswaan Universitas Udayana'); ?></h1>
-        <p><?php echo e($banner?->subtitle ?? ($settings['site_description'] ?: 'Pusat Informasi, Layanan, dan Pengembangan Potensi Mahasiswa Universitas Udayana.')); ?></p>
-        <div class="directorate-actions">
-            <a class="btn btn-light" href="<?php echo e(route('public.services')); ?>">Jelajahi Layanan</a>
-            <a class="btn btn-glass" href="<?php echo e(route('public.announcements')); ?>">Lihat Pengumuman</a>
-        </div>
-    </div>
-</section>
-
+<?php echo $__env->make('public.landing', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
 <?php if($links->isNotEmpty()): ?>
 <section class="directorate-section">
     <div class="directorate-section-head"><div><span>Koneksi Cepat</span><h2>Akses Sistem Informasi</h2></div></div>

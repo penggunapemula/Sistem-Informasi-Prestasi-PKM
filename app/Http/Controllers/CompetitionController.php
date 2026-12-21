@@ -62,6 +62,9 @@ class CompetitionController extends Controller
             // Catatan wajib saat mengembalikan berkas dan sebagai bukti kirim nasional.
             'note' => 'required_if:status,RETURNED,SUBMITTED_NATIONAL|nullable|max:500',
         ]);
+        if ($data['status'] === 'REVIEW_COMPLETED' && (! $registration->reviews()->exists() || $registration->reviews()->whereNull('submitted_at')->exists())) {
+            return back()->with('error', 'Semua reviewer harus mengirim nilai lebih dulu.')->withErrors(['status' => 'Penilaian belum lengkap.']);
+        }
         DB::transaction(function () use ($r, $registration, $data, $log) {
             $registration->update(['status' => $data['status'], 'history' => [...$registration->history, $this->entry($r, $data['status'], $data['note'] ?? null)]]);
             $label = Reg::LABEL[$data['status']];
@@ -78,7 +81,7 @@ class CompetitionController extends Controller
 
     public function file(Request $r, Reg $registration)
     {
-        abort_unless($r->user()->role->value === 'admin' || $registration->user_id === $r->user()->id, 403);
+        abort_unless($r->user()->role->value === 'admin' || $registration->user_id === $r->user()->id || $registration->reviews()->where('reviewer_id', $r->user()->id)->exists(), 403);
 
         return Storage::disk('local')->download($registration->file_path);
     }

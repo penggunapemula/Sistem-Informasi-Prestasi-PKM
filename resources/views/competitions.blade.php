@@ -45,6 +45,7 @@
         <strong>{{ $x->title }}</strong> <span class="badge badge-info">{{ $L[$x->status] }}</span>
         <div class="muted">{{ $x->competition->name }} oleh {{ $x->user->name }}. <a class="link" href="{{ route('competitions.file', $x) }}">Unduh proposal</a></div>
         <ol class="timeline">@foreach ($x->history as $h)<li><b>{{ $L[$h['status']] }}</b> <small>{{ $h['at'] }}, {{ $h['by'] }}</small>@if ($h['note'])<div>{{ $h['note'] }}</div>@endif</li>@endforeach</ol>
+        @include('competition-scores')
         @if ($admin && \App\Models\CompetitionRegistration::FLOW[$x->status])
             <form method="POST" action="{{ route('competitions.advance', $x) }}" class="row">@csrf
                 <input class="input" name="note" placeholder="Catatan atau nomor bukti kirim">

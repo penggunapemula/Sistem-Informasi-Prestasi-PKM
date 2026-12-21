@@ -43,6 +43,7 @@ class Navigation
                     $item('Verifikasi Prestasi', 'prestasi.dosen.index', 'trophy', 'prestasi.dosen.*'),
                     $item('Bimbingan PKM', 'pkm.dosen.supervision', 'flask', 'pkm.dosen.*'),
                     $item('Review Proposal PKM', 'pkm.dosen.reviewer.index', 'badge-check', 'pkm.dosen.reviewer.*'),
+                    $item('Review Kompetisi', 'competitions.reviews', 'badge-check', 'competitions.*'),
                     $item('Pembinaan & Monev PKM', 'pkm.monitoring.index', 'chart', 'pkm.monitoring.*'),
                 ]],
                 ['label' => 'Komunikasi & Arsip', 'items' => [$chat, $item('Jadwal Bimbingan', 'guidance.index', 'calendar', 'guidance.*', $this->guidancePending($user)), $activity, $item('Struktur Organisasi', 'directorate.organization', 'users')]],

@@ -2,20 +2,7 @@
 @section('title', 'Beranda')
 @section('content')
 @php($banner = $banners->first())
-<section class="directorate-hero">
-    @if($banner?->image)<img class="directorate-hero-image" src="{{ asset('storage/'.$banner->image) }}" alt="">@endif
-    <div class="directorate-hero-overlay"></div>
-    <div class="directorate-hero-content">
-        <span class="directorate-eyebrow">Universitas Udayana</span>
-        <h1>{{ $banner?->title ?? 'Direktorat Kemahasiswaan Universitas Udayana' }}</h1>
-        <p>{{ $banner?->subtitle ?? ($settings['site_description'] ?: 'Pusat Informasi, Layanan, dan Pengembangan Potensi Mahasiswa Universitas Udayana.') }}</p>
-        <div class="directorate-actions">
-            <a class="btn btn-light" href="{{ route('public.services') }}">Jelajahi Layanan</a>
-            <a class="btn btn-glass" href="{{ route('public.announcements') }}">Lihat Pengumuman</a>
-        </div>
-    </div>
-</section>
-
+@include('public.landing')
 @if($links->isNotEmpty())
 <section class="directorate-section">
     <div class="directorate-section-head"><div><span>Koneksi Cepat</span><h2>Akses Sistem Informasi</h2></div></div>

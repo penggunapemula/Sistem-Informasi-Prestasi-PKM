@@ -41,3 +41,18 @@ Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->n
 require __DIR__.'/core/dashboard.php';
 require __DIR__.'/core/account.php';
 require __DIR__.'/modules/core.php';
+
+Route::middleware('auth')->prefix('kompetisi')->name('competitions.')->group(function () {
+    $c = \App\Http\Controllers\CompetitionController::class;
+    Route::get('/', [$c, 'index'])->name('index');
+    Route::get('/berkas/{registration}', [$c, 'file'])->name('file');
+    Route::middleware('role:mahasiswa')->group(function () use ($c) {
+        Route::post('/{competition}/daftar', [$c, 'register'])->name('register');
+        Route::get('/portofolio', [$c, 'portfolio'])->name('portfolio');
+    });
+    Route::middleware('role:admin')->group(function () use ($c) {
+        Route::post('/', [$c, 'store'])->name('store');
+        Route::post('/status/{registration}', [$c, 'advance'])->name('advance');
+        Route::get('/ekspor', [$c, 'export'])->name('export');
+    });
+});

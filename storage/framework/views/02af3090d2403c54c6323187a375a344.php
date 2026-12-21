@@ -29,6 +29,7 @@ foreach ($attributes->all() as $__key => $__value) {
 unset($__defined_vars, $__key, $__value); ?>
 <nav class="crumbs" aria-label="Breadcrumb">
     <?php $__currentLoopData = $items; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $label => $url): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+        <?php ([$label, $url] = is_array($url) ? [$url['label'], $url['route'] ?? null] : [$label, $url]); ?>
         <?php if($url): ?><a href="<?php echo e($url); ?>"><?php echo e($label); ?></a><span class="sep">/</span>
         <?php else: ?><span class="here"><?php echo e($label); ?></span><?php endif; ?>
     <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>

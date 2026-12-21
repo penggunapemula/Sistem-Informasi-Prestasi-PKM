@@ -33,7 +33,7 @@ return new class extends Migration
             $table->foreignId('actor_id')->constrained('users')->restrictOnDelete();
             $table->string('decision', 20); // approved | revision | rejected
             $table->text('note')->nullable();
-            $table->timestamp('acted_at');
+            $table->dateTime('acted_at');
             $table->timestamps();
             // Mencegah persetujuan ganda pada tahap yang sama.
             $table->unique(['letter_submission_id', 'revision_no', 'step_order'], 'letter_approval_once');
@@ -53,7 +53,7 @@ return new class extends Migration
             $table->string('provider', 30)->default('internal');
             $table->string('document_hash', 64);
             $table->string('signature_hash', 64);
-            $table->timestamp('signed_at');
+            $table->dateTime('signed_at');
             $table->string('ip_address', 45)->nullable();
             $table->string('user_agent')->nullable();
             $table->timestamp('revoked_at')->nullable();

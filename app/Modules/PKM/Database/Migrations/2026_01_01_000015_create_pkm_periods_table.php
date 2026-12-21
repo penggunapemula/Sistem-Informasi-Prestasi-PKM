@@ -12,8 +12,8 @@ return new class extends Migration
             $table->id();
             $table->foreignId('academic_year_id')->nullable()->constrained()->nullOnDelete();
             $table->string('name');
-            $table->timestamp('open_at');
-            $table->timestamp('close_at');
+            $table->dateTime('open_at');
+            $table->dateTime('close_at');
             $table->boolean('is_active')->default(true);
             $table->timestamps();
         });

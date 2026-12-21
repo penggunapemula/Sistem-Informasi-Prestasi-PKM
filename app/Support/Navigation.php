@@ -18,6 +18,7 @@ class Navigation
             'label' => $label, 'route' => $route, 'icon' => $icon, 'match' => $match ?? $route, 'badge' => $badge,
         ], fn ($v) => $v !== null);
 
+        $competitions = $item('Kompetisi', 'competitions.index', 'trophy', 'competitions.*');
         $chat = $item('Chat & Bimbingan', 'chat.index', 'chat', 'chat.*');
         $activity = $item('Riwayat Aktivitas', 'activity.index', 'clock');
 
@@ -25,11 +26,12 @@ class Navigation
             UserRole::Mahasiswa => [
                 ['label' => 'Utama', 'items' => [$item('Dashboard', 'dashboard.mahasiswa', 'home', 'dashboard.*')]],
                 ['label' => 'Layanan', 'items' => [
+                    $competitions,
                     $item('Prestasi Saya', 'prestasi.mahasiswa.index', 'trophy', 'prestasi.mahasiswa.*'),
                     $item('PKM Saya', 'pkm.mahasiswa.index', 'flask', 'pkm.mahasiswa.*'),
                     $item('Pembinaan & Monev PKM', 'pkm.monitoring.index', 'chart', 'pkm.monitoring.*'),
                 ]],
-                ['label' => 'Komunikasi & Arsip', 'items' => [$chat, $item('Jadwal Bimbingan', 'guidance.index', 'calendar', 'guidance.*'), $item('Pusat Dokumen', 'documents.index', 'folder'), $activity]],
+                ['label' => 'Komunikasi & Arsip', 'items' => [$chat, $item('Jadwal Bimbingan', 'guidance.index', 'calendar', 'guidance.*'), $item('Pusat Dokumen', 'documents.index', 'folder'), $activity, $item('Struktur Organisasi', 'directorate.organization', 'users')]],
                 ['label' => 'Informasi Publik', 'items' => [
                     $item('Galeri Prestasi', 'prestasi.public.index', 'image'),
                     $item('Informasi PKM', 'pkm.public.index', 'megaphone'),
@@ -43,11 +45,12 @@ class Navigation
                     $item('Review Proposal PKM', 'pkm.dosen.reviewer.index', 'badge-check', 'pkm.dosen.reviewer.*'),
                     $item('Pembinaan & Monev PKM', 'pkm.monitoring.index', 'chart', 'pkm.monitoring.*'),
                 ]],
-                ['label' => 'Komunikasi & Arsip', 'items' => [$chat, $item('Jadwal Bimbingan', 'guidance.index', 'calendar', 'guidance.*', $this->guidancePending($user)), $activity]],
+                ['label' => 'Komunikasi & Arsip', 'items' => [$chat, $item('Jadwal Bimbingan', 'guidance.index', 'calendar', 'guidance.*', $this->guidancePending($user)), $activity, $item('Struktur Organisasi', 'directorate.organization', 'users')]],
             ],
             UserRole::Admin => [
                 ['label' => 'Utama', 'items' => [$item('Dashboard', 'dashboard.admin', 'home', 'dashboard.*')]],
                 ['label' => 'Verifikasi', 'items' => [
+                    $competitions,
                     $item('Verifikasi Prestasi', 'prestasi.admin.index', 'trophy', 'prestasi.admin.*'),
                     $item('Verifikasi PKM', 'pkm.admin.index', 'flask', 'pkm.admin.index|pkm.admin.show'),
                     $item('Pembinaan & Monev PKM', 'pkm.monitoring.index', 'chart', 'pkm.monitoring.*'),
@@ -62,7 +65,7 @@ class Navigation
                     $item('Pengguna & Hak Akses', 'admin.users.index', 'users', 'admin.users.*'),
                     $item('Laporan', 'reports.index', 'chart', 'reports.*'),
                 ]],
-                ['label' => 'Komunikasi & Arsip', 'items' => [$chat, $activity]],
+                ['label' => 'Komunikasi & Arsip', 'items' => [$chat, $activity, $item('Struktur Organisasi', 'directorate.organization', 'users')]],
             ],
         };
     }

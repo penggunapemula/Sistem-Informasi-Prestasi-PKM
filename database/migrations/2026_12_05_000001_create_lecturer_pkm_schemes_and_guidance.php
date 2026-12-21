@@ -31,7 +31,7 @@ return new class extends Migration
             $table->text('agenda')->nullable();
             $table->string('mode', 20)->default('offline'); // offline | online
             $table->string('location', 200)->nullable();
-            $table->timestamp('proposed_at');
+            $table->dateTime('proposed_at');
             $table->timestamp('scheduled_at')->nullable();
             $table->string('status', 20)->default('requested')->index(); // requested|scheduled|rejected|completed|cancelled
             $table->text('lecturer_note')->nullable();

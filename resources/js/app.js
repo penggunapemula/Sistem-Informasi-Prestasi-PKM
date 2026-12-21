@@ -123,27 +123,68 @@ document.querySelectorAll('[data-filterable]').forEach((wrap) => {
     input.addEventListener('input', apply);
 });
 
-// Kartu muncul halus saat digulir; angka statistik menghitung naik.
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
-    const countUp = (el) => {
-        const text = el.textContent.trim();
-        if (!/^\d+$/.test(text)) return;
-        const start = performance.now();
-        const step = (now) => {
-            const p = Math.max(0, Math.min((now - start) / 800, 1));
-            el.textContent = String(Math.round(Number(text) * (1 - (1 - p) ** 3)));
-            if (p < 1) requestAnimationFrame(step);
-        };
-        requestAnimationFrame(step);
-    };
-    const seen = new IntersectionObserver((entries) => entries.forEach(({ isIntersecting, target }) => {
-        if (!isIntersecting) return;
-        target.classList.add('p-in');
-        target.querySelectorAll('.stat-value').forEach(countUp);
-        seen.unobserve(target);
-    }));
-    document.querySelectorAll('.card, .stat, .quick-access-card, .directorate-section-head').forEach((el) => {
-        el.classList.add('p-reveal');
-        seen.observe(el);
+// Pencarian menu cepat (Ctrl/⌘ + K).
+const menuLinks = [...document.querySelectorAll('.sidebar .nav-link')];
+if (menuLinks.length) {
+    const d = document.createElement('dialog');
+    d.className = 'cmdk';
+    d.innerHTML = '<input class="input" placeholder="Ketik nama menu…" aria-label="Cari menu"><div></div>';
+    document.body.append(d);
+    const input = d.querySelector('input'), list = d.querySelector('div');
+    const draw = () => list.replaceChildren(...menuLinks.filter((a) => a.title.toLowerCase().includes(input.value.toLowerCase())).map((a) => Object.assign(document.createElement('a'), { href: a.href, textContent: a.title })));
+    input.addEventListener('input', draw);
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') list.firstElementChild?.click(); });
+    d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+    document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); input.value = ''; draw(); d.showModal(); }
     });
 }
+
+// Isi otomatis akun demo di halaman masuk.
+document.querySelectorAll('[data-demo]').forEach((b) => b.addEventListener('click', () => {
+    document.getElementById('email').value = b.dataset.demo;
+    document.getElementById('password').value = 'password';
+    b.closest('.auth-card').querySelector('form').requestSubmit();
+}));
+
+// Kompetisi: pencarian, hitung mundur, dan efek miring kartu.
+document.querySelector('[data-comp-search]')?.addEventListener('input', (e) => {
+    document.querySelectorAll('[data-comp]').forEach((c) => { c.hidden = !c.dataset.comp.includes(e.target.value.toLowerCase()); });
+});
+const deadlines = document.querySelectorAll('[data-deadline]');
+const tick = () => deadlines.forEach((el) => {
+    const s = Math.max(0, Math.floor((new Date(el.dataset.deadline) - Date.now()) / 1000));
+    el.textContent = `Ditutup dalam ${Math.floor(s / 86400)} hari ${Math.floor(s / 3600) % 24} jam`;
+});
+if (deadlines.length) { tick(); setInterval(tick, 1000); }
+// Bagan organisasi: cari, perbesar, dan rincian.
+const org = document.querySelector('[data-org]');
+if (org) {
+    let zoom = 1;
+    document.querySelectorAll('[data-org-zoom]').forEach((b) => b.addEventListener('click', () => {
+        zoom = Math.min(1.4, Math.max(.6, zoom + Number(b.dataset.orgZoom)));
+        org.style.zoom = zoom;
+    }));
+    document.querySelector('[data-org-search]').addEventListener('input', (e) => {
+        const q = e.target.value.toLowerCase();
+        org.querySelectorAll('.org-node').forEach((n) => n.classList.toggle('is-dim', !n.textContent.toLowerCase().includes(q)));
+    });
+    const dialog = document.querySelector('[data-org-dialog]');
+    org.addEventListener('click', (e) => {
+        const node = e.target.closest('.org-node');
+        if (!node) return;
+        dialog.querySelector('h2').textContent = node.dataset.name;
+        dialog.querySelector('p').textContent = node.dataset.info;
+        dialog.showModal();
+    });
+}
+
+// Semua halaman: indikator gulir dan tombol kembali ke atas.
+const up = Object.assign(document.createElement('button'), { className: 'btn btn-primary to-top', textContent: '↑', hidden: true, ariaLabel: 'Kembali ke atas' });
+up.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+document.body.append(up);
+addEventListener('scroll', () => {
+    up.hidden = scrollY < 400;
+}, { passive: true });
+
+document.querySelector('[data-cmdk-open]')?.addEventListener('click', () => document.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true })));

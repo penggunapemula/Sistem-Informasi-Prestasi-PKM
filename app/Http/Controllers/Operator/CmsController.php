@@ -176,7 +176,7 @@ class CmsController extends Controller
             'agenda' => ['items' => Agenda::latest('start_at')->paginate(12), 'title' => 'Agenda'],
             'layanan' => ['items' => Service::orderBy('sort_order')->paginate(12), 'title' => 'Layanan'],
             'tautan' => ['items' => ExternalLink::orderBy('sort_order')->paginate(12), 'title' => 'Sistem Informasi'],
-            'organisasi' => ['items' => OrganizationalPosition::orderBy('sort_order')->paginate(12), 'title' => 'Struktur Organisasi'],
+            'organisasi' => ['items' => OrganizationalPosition::orderBy('sort_order')->paginate(200), 'title' => 'Struktur Organisasi'],
             'galeri' => ['items' => Gallery::latest()->paginate(12), 'title' => 'Galeri'],
             'dokumen' => ['items' => DirectorateDocument::latest()->paginate(12), 'title' => 'Dokumen'],
             'faq' => ['items' => Faq::orderBy('sort_order')->paginate(12), 'title' => 'FAQ'],

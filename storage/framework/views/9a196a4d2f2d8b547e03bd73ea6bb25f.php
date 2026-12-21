@@ -63,6 +63,7 @@
         <input type="search" name="q" value="<?php echo e(request()->routeIs('search') ? request('q') : ''); ?>" placeholder="Cari prestasi, PKM…" aria-label="Pencarian global" minlength="2">
     </form>
     <span class="topbar-spacer"></span>
+    <button type="button" class="btn btn-secondary btn-sm" data-cmdk-open title="Ctrl+K">Menu cepat</button>
     <?php if(config('simak.mode') === 'simak'): ?>
         <a href="<?php echo e(config('simak.portal_url')); ?>" class="btn btn-glass btn-sm topbar-portal" title="Kembali ke SIMAK-NG"><?php if (isset($component)) { $__componentOriginalce262628e3a8d44dc38fd1f3965181bc = $component; } ?>
 <?php if (isset($attributes)) { $__attributesOriginalce262628e3a8d44dc38fd1f3965181bc = $attributes; } ?>

@@ -42,8 +42,8 @@ return new class extends Migration
             $table->string('recommendation', 24);
             $table->text('notes')->nullable();
             $table->decimal('total_score', 9, 2);
-            $table->timestamp('submitted_at');
-            $table->timestamp('locked_at');
+            $table->dateTime('submitted_at');
+            $table->dateTime('locked_at');
             $table->timestamps();
         });
 

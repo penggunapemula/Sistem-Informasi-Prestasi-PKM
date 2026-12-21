@@ -21,4 +21,11 @@
     <label class="check" style="margin-bottom:1.2rem"><input type="checkbox" name="remember" value="1"> Ingat saya di perangkat ini</label>
     <button class="btn btn-primary btn-block" style="padding:.75rem"><span>Masuk</span></button>
 </form>
+@env('local')
+<div class="demo-row">
+    @foreach (['Admin' => 'admin@unud.ac.id', 'Mahasiswa' => 'mahasiswa1@student.unud.ac.id', 'Dosen' => 'dosen1@unud.ac.id'] as $label => $mail)
+        <button type="button" class="btn btn-secondary btn-sm" data-demo="{{ $mail }}">{{ $label }}</button>
+    @endforeach
+</div>
+@endenv
 @endsection

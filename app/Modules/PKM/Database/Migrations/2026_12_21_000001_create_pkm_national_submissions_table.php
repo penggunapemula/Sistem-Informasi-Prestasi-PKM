@@ -13,7 +13,7 @@ return new class extends Migration
             $table->foreignId('submission_id')->unique()->constrained('pkm_submissions')->cascadeOnDelete();
             $table->string('external_system', 100);
             $table->string('external_reference', 120);
-            $table->timestamp('submitted_at');
+            $table->dateTime('submitted_at');
             $table->foreignId('submitted_by')->constrained('users')->restrictOnDelete();
             $table->foreignId('evidence_document_id')->constrained('pkm_documents')->restrictOnDelete();
             $table->timestamps();

@@ -28,3 +28,12 @@ php artisan serve
 ```
 
 Dokumentasi: [Integrasi SIMAK](docs/INTEGRASI-SIMAK.md) · [Instalasi](docs/PANDUAN-INSTALASI.md) · [Struktur proyek](docs/STRUKTUR-PROYEK.md) · [Bimbingan & PKM](docs/BIMBINGAN-DAN-PKM.md)
+
+## Menjalankan versi ini
+```bash
+composer install
+cp .env.example .env && php artisan key:generate
+php artisan migrate && php artisan db:seed && php artisan db:seed --class=KontenContohSeeder
+php artisan storage:link && php artisan serve
+```
+Akun demo (kata sandi `password`): admin@unud.ac.id, mahasiswa1@student.unud.ac.id, dosen1@unud.ac.id. Ganti sebelum dipakai sungguhan.

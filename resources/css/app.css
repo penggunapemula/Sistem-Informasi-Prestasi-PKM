@@ -34,6 +34,7 @@
 @import '../../app/Modules/Chat/Resources/css/chat.css';
 @import '../../app/Modules/Chat/Resources/css/guidance.css';
 @import './polish.css';
+@import './glass.css';
 
 /* Tailwind v4 memindai Blade & PHP (kelas pada enum) agar utilitas yang dipakai tetap terbaca. */
 @source '../views/**/*.blade.php';

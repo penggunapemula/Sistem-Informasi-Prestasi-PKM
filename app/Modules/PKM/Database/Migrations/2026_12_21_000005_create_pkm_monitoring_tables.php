@@ -14,7 +14,7 @@ return new class extends Migration
             $table->foreignId('mentor_id')->constrained('users')->cascadeOnDelete();
             $table->foreignId('assigned_by')->nullable()->constrained('users')->nullOnDelete();
             $table->boolean('is_active')->default(true);
-            $table->timestamp('assigned_at');
+            $table->dateTime('assigned_at');
             $table->timestamps();
             $table->unique(['submission_id', 'mentor_id']);
         });

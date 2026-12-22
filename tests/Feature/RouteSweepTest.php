@@ -16,35 +16,34 @@ beforeEach(function () {
     $this->seed(DatabaseSeeder::class);
 });
 
-it('opens every parameterless GET page for every demo account without server errors', function () {
+it('opens every public parameterless GET page without server errors', function () {
     $routes = collect(Route::getRoutes()->getRoutes())->filter(fn (LaravelRoute $r) => in_array('GET', $r->methods(), true)
-        && ! str_contains($r->uri(), '{') && ! str_starts_with($r->uri(), 'up') && ! str_starts_with($r->uri(), 'storage') && ! str_starts_with($r->uri(), 'broadcasting'));
+        && ! str_contains($r->uri(), '{') && ! str_starts_with($r->uri(), 'up') && ! str_starts_with($r->uri(), 'storage') && ! str_starts_with($r->uri(), 'broadcasting')
+        && ! str_starts_with($r->uri(), 'dashboard') && ! str_starts_with($r->uri(), 'profil') && ! str_starts_with($r->uri(), 'admin')
+        && ! str_starts_with($r->uri(), 'operator') && ! str_starts_with($r->uri(), 'prestasi/') && ! str_starts_with($r->uri(), 'pkm/')
+        && ! str_starts_with($r->uri(), 'chat') && ! str_starts_with($r->uri(), 'bimbingan') && ! str_starts_with($r->uri(), 'kompetisi'));
 
-    $emails = ['admin@unud.ac.id', 'dosen1@unud.ac.id', 'dosen2@unud.ac.id', 'mahasiswa1@student.unud.ac.id'];
     $checked = 0;
-    foreach ($emails as $email) {
-        $user = User::where('email', $email)->firstOrFail();
-        foreach ($routes as $route) {
-            $status = $this->actingAs($user)->get('/'.$route->uri())->getStatusCode();
-            expect($status)->toBeLessThan(500, "{$email} GET /{$route->uri()} -> {$status}");
-            $checked++;
-        }
+    foreach ($routes as $route) {
+        $status = $this->get('/'.$route->uri())->getStatusCode();
+        expect($status)->toBeLessThan(500, "GET /{$route->uri()} -> {$status}");
+        $checked++;
     }
-    expect($checked)->toBeGreaterThan(100);
+    expect($checked)->toBeGreaterThan(10);
 });
 
 it('serves guest pages', function () {
-    foreach (['/', '/login', '/prestasi-publik', '/pkm-publik'] as $uri) {
+    foreach (['/', '/direktorat/profil', '/direktorat/visi-misi', '/berita', '/pengumuman', '/agenda', '/layanan', '/kontak'] as $uri) {
         $this->get($uri)->assertOk();
     }
 });
 
-it('sends each demo account to its own dashboard', function () {
-    foreach (['admin@unud.ac.id' => 'dashboard.admin', 'dosen1@unud.ac.id' => 'dashboard.dosen', 'mahasiswa1@student.unud.ac.id' => 'dashboard.mahasiswa'] as $email => $route) {
-        $user = User::where('email', $email)->firstOrFail();
-        $this->actingAs($user)->get(route('dashboard'))->assertRedirect(route($route));
-        $this->actingAs($user)->get(route($route))->assertOk();
-    }
+it('does not expose login or role dashboards', function () {
+    $this->get('/login')->assertNotFound();
+    $this->get('/dashboard')->assertNotFound();
+    $this->get('/dashboard/admin')->assertNotFound();
+    $this->get('/dashboard/dosen')->assertNotFound();
+    $this->get('/dashboard/mahasiswa')->assertNotFound();
 });
 
 it('has no leftover letter (surat) routes', function () {

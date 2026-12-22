@@ -20,7 +20,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias(['role' => EnsureUserRole::class]);
         $middleware->appendToGroup('web', FrameProtection::class);
-        $middleware->redirectGuestsTo(fn () => route('login'));
+        $middleware->redirectGuestsTo(fn () => url('/'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

@@ -9,7 +9,7 @@
         <img src="{{ asset('images/unud-logo.png') }}" alt="Logo Universitas Udayana" width="72">
         <h1>{{ $banner->title ?? 'Prestasi mahasiswa Udayana dimulai di sini' }}</h1>
         <p>{{ $banner->subtitle ?? 'Kompetisi, PKM, bimbingan, dan prestasi dalam satu sistem.' }}</p>
-        <a class="btn btn-gold" href="{{ route('login') }}">Masuk dan daftar</a> <a class="btn btn-glass" href="#kompetisi">Lihat kompetisi</a>
+        <a class="btn btn-glass" href="#kompetisi">Lihat kompetisi</a>
     </div>
     @if ($next)
         <aside class="lp-next"><small>Tenggat terdekat</small><h2>{{ $next->name }} {{ $next->year }}</h2><p data-deadline="{{ $next->close_at->copy()->endOfDay()->toIso8601String() }}"></p></aside>

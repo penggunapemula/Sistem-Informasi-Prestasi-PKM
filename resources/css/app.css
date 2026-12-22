@@ -37,6 +37,7 @@
 @import './glass.css';
 @import './components/flow.css';
 @import './redesign.css';
+@import './layout/consistency.css';
 
 /* Tailwind v4 memindai Blade & PHP (kelas pada enum) agar utilitas yang dipakai tetap terbaca. */
 @source '../views/**/*.blade.php';

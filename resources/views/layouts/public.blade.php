@@ -32,11 +32,6 @@
             <a href="{{ route('public.systems') }}" @class(['is-active' => request()->routeIs('public.systems')])>Sistem Informasi</a>
             <a href="{{ route('public.contact') }}" @class(['is-active' => request()->routeIs('public.contact')])>Kontak</a>
             <a href="{{ route('public.search') }}" class="pub-search" aria-label="Pencarian">Cari</a>
-            @auth
-                <a href="{{ route('dashboard') }}" class="btn btn-glass btn-sm">Dashboard</a>
-            @else
-                <a href="{{ route('login') }}" class="btn btn-glass btn-sm pub-login-button">Masuk</a>
-            @endauth
         </nav>
     </div>
 </header>

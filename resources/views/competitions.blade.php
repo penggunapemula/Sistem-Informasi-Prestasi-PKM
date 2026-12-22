@@ -40,6 +40,7 @@
 
 <h2 class="page-title">{{ $admin ? 'Verifikasi pendaftaran' : 'Pendaftaran saya' }}</h2>
 <div class="stack">
+@if ($admin)<a class="btn btn-secondary" href="{{ route('competitions.recap') }}">Rekap program</a>@endif
 @forelse ($registrations as $x)
     <article class="card card-pad">
         <strong>{{ $x->title }}</strong> <span class="badge badge-info">{{ $L[$x->status] }}</span>
@@ -54,6 +55,7 @@
         @elseif (! $admin && $x->status === 'RETURNED')
             <p>Kirim ulang lewat tombol Daftar pada kompetisi ini.</p>
         @endif
+        <a class="text-link" href="{{ route('competitions.details', $x) }}">Rincian program: {{ $x->title }}</a>
     </article>
 @empty
     <p class="card card-pad">{{ $admin ? 'Belum ada pendaftaran masuk.' : 'Pilih kompetisi yang dibuka, lalu tekan Daftar.' }}</p>

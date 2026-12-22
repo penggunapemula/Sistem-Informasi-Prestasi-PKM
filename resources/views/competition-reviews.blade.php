@@ -13,7 +13,7 @@
             <p>Menunggu admin membuka tahap review.</p>
         @else
             <form method="POST" action="{{ route('competitions.reviews.submit', $rv) }}" class="stack">@csrf
-                @foreach (\App\Models\CompetitionReview::RUBRIC as $k => $w)<label>{{ $k }} (bobot {{ $w }}%)<input class="input" type="number" min="0" max="100" name="scores[{{ $k }}]" value="{{ old("scores.$k") }}" required></label>@endforeach
+                @foreach (\App\Models\CompetitionReview::rubricFor($rv->registration->competition->name) as $k => $w)<label>{{ $k }} (bobot {{ $w }}%)<input class="input" type="number" min="0" max="100" name="scores[{{ $k }}]" value="{{ old("scores.$k") }}" required></label>@endforeach
                 <label>Catatan<textarea class="textarea" name="notes" required>{{ old('notes') }}</textarea></label>
                 <label><input type="checkbox" name="no_conflict" value="1" required> Saya tidak memiliki konflik kepentingan.</label>
                 <button class="btn btn-primary">Kirim dan kunci nilai</button>

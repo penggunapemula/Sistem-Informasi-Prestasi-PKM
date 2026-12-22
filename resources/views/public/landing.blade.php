@@ -2,7 +2,7 @@
     $comps = \App\Models\Competition::whereDate('close_at', '>=', today())->orderBy('close_at')->get();
     $next = $comps->first(fn ($c) => $c->isOpen());
     $stats = ['Kompetisi aktif' => $comps->filter->isOpen()->count(), 'Pendaftaran' => \App\Models\CompetitionRegistration::count(), 'Prestasi terverifikasi' => \App\Modules\Prestasi\Models\Achievement::where('status', \App\Modules\Prestasi\Enums\AchievementStatus::Approved)->count()];
-    $steps = ['Daftar' => 'Pilih kompetisi, isi data tim, dan unggah proposal PDF.', 'Verifikasi' => 'Admin memeriksa kelengkapan. Berkas yang kurang dikembalikan disertai catatan.', 'Review' => 'Reviewer menilai dengan rubrik berbobot.', 'Pembinaan' => 'Tim yang lolos dibina sampai siap dikirim ke tingkat nasional.', 'Prestasi' => 'Hasil diverifikasi dan masuk portofolio mahasiswa.'];
+    $steps = ['Perencanaan' => 'Periode, jadwal, dan persyaratan ditetapkan.', 'Sosialisasi' => 'Pedoman dan jadwal diumumkan.', 'Registrasi' => 'Mahasiswa mendaftar dan mengunggah berkas.', 'Verifikasi administrasi' => 'Kelengkapan diperiksa; yang kurang diperbaiki.', 'Seleksi internal' => 'Proposal disaring di tingkat universitas.', 'Review' => 'Reviewer menilai sesuai rubrik.', 'Penetapan' => 'Proposal terpilih diumumkan.', 'Pembinaan' => 'Tim didampingi pembimbing.', 'Finalisasi' => 'Proposal disempurnakan dan disetujui.', 'Submission nasional' => 'Usulan dikirim dan buktinya dicatat.', 'Hasil nasional' => 'Hasil seleksi nasional diumumkan.', 'Pelaksanaan' => 'Kegiatan yang lolos dijalankan.', 'Monitoring' => 'Kemajuan dan laporan dipantau.', 'Prestasi dan evaluasi' => 'Capaian diverifikasi dan dievaluasi.'];
 @endphp
 <section class="lp-hero">
     <div>
@@ -29,5 +29,5 @@
 </section>
 <section class="directorate-section">
     <h2>Alur dari pendaftaran sampai prestasi</h2>
-    <div class="lp-steps">@foreach ($steps as $name => $text)<details name="alur" @if ($loop->first) open @endif><summary><i>{{ $loop->iteration }}</i>{{ $name }}</summary><p>{{ $text }}</p></details>@endforeach</div>
+    <ol class="flow">@foreach ($steps as $name => $text)<li><i aria-hidden="true">{{ $loop->iteration }}</i><div><h3>{{ $name }}</h3><p>{{ $text }}</p></div></li>@endforeach</ol>
 </section>

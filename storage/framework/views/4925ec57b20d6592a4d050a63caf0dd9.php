@@ -2,7 +2,7 @@
     $comps = \App\Models\Competition::whereDate('close_at', '>=', today())->orderBy('close_at')->get();
     $next = $comps->first(fn ($c) => $c->isOpen());
     $stats = ['Kompetisi aktif' => $comps->filter->isOpen()->count(), 'Pendaftaran' => \App\Models\CompetitionRegistration::count(), 'Prestasi terverifikasi' => \App\Modules\Prestasi\Models\Achievement::where('status', \App\Modules\Prestasi\Enums\AchievementStatus::Approved)->count()];
-    $steps = ['Daftar' => 'Pilih kompetisi, isi data tim, dan unggah proposal PDF.', 'Verifikasi' => 'Admin memeriksa kelengkapan. Berkas yang kurang dikembalikan disertai catatan.', 'Review' => 'Reviewer menilai dengan rubrik berbobot.', 'Pembinaan' => 'Tim yang lolos dibina sampai siap dikirim ke tingkat nasional.', 'Prestasi' => 'Hasil diverifikasi dan masuk portofolio mahasiswa.'];
+    $steps = ['Perencanaan' => 'Periode, jadwal, dan persyaratan ditetapkan.', 'Sosialisasi' => 'Pedoman dan jadwal diumumkan.', 'Registrasi' => 'Mahasiswa mendaftar dan mengunggah berkas.', 'Verifikasi administrasi' => 'Kelengkapan diperiksa; yang kurang diperbaiki.', 'Seleksi internal' => 'Proposal disaring di tingkat universitas.', 'Review' => 'Reviewer menilai sesuai rubrik.', 'Penetapan' => 'Proposal terpilih diumumkan.', 'Pembinaan' => 'Tim didampingi pembimbing.', 'Finalisasi' => 'Proposal disempurnakan dan disetujui.', 'Submission nasional' => 'Usulan dikirim dan buktinya dicatat.', 'Hasil nasional' => 'Hasil seleksi nasional diumumkan.', 'Pelaksanaan' => 'Kegiatan yang lolos dijalankan.', 'Monitoring' => 'Kemajuan dan laporan dipantau.', 'Prestasi dan evaluasi' => 'Capaian diverifikasi dan dievaluasi.'];
 ?>
 <section class="lp-hero">
     <div>
@@ -29,6 +29,6 @@
 </section>
 <section class="directorate-section">
     <h2>Alur dari pendaftaran sampai prestasi</h2>
-    <div class="lp-steps"><?php $__currentLoopData = $steps; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $name => $text): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><details name="alur" <?php if($loop->first): ?> open <?php endif; ?>><summary><i><?php echo e($loop->iteration); ?></i><?php echo e($name); ?></summary><p><?php echo e($text); ?></p></details><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?></div>
+    <ol class="flow"><?php $__currentLoopData = $steps; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $name => $text): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><li><i aria-hidden="true"><?php echo e($loop->iteration); ?></i><div><h3><?php echo e($name); ?></h3><p><?php echo e($text); ?></p></div></li><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?></ol>
 </section>
 <?php /**PATH D:\DOKUMEN KULIAH\Tugas Kuliah\Project PKL\Direktorat Kemahasiswaan\sistem-kemahasiswaan\resources\views/public/landing.blade.php ENDPATH**/ ?>

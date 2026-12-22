@@ -202,3 +202,41 @@ document.addEventListener('submit', (e) => {
     if (b && e.target.method !== 'dialog') setTimeout(() => { if (!e.defaultPrevented) b.setAttribute('aria-busy', 'true'); });
 });
 addEventListener('pageshow', () => document.querySelectorAll('[aria-busy]').forEach((b) => b.removeAttribute('aria-busy')));
+
+// Alur kompetisi: tahap muncul berurutan saat digulir. Tanpa JS, semua tahap tetap terlihat.
+const flow = document.querySelector('.flow');
+if (flow && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    flow.classList.add('is-animated');
+    const io = new IntersectionObserver((entries) => entries.filter((e) => e.isIntersecting).forEach((e, i) => {
+        io.unobserve(e.target);
+        setTimeout(() => e.target.classList.add('is-in'), i * 180);
+    }), { threshold: 0.4 });
+    flow.querySelectorAll('li').forEach((li) => io.observe(li));
+}
+
+// Animasi masuk, hitung angka, dan isi progres. Dilewati bila pengguna mengurangi gerak.
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const ease = 'cubic-bezier(.2,.7,.2,1)';
+    const countUp = (el) => {
+        const text = el.textContent.trim();
+        if (!/^\d+$/.test(text) || text === '0') return;
+        const start = performance.now();
+        const tick = (now) => {
+            const p = Math.min(1, (now - start) / 900);
+            el.textContent = String(Math.round(Number(text) * (1 - (1 - p) ** 3)));
+            if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+    };
+    const reveal = new IntersectionObserver((entries) => entries.filter((e) => e.isIntersecting).forEach((e, i) => {
+        reveal.unobserve(e.target);
+        e.target.style.opacity = '';
+        e.target.animate([{ opacity: 0, transform: 'translateY(22px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: i * 90, easing: ease, fill: 'backwards' });
+        e.target.querySelectorAll('.stat-value, .lp-stats strong').forEach(countUp);
+        e.target.querySelectorAll('progress').forEach((bar) => bar.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0)' }], { duration: 900, easing: ease }));
+    }), { rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.content > *:not(.section-nav), .lp-stats, .directorate-section, .comp-grid > *').forEach((el) => {
+        el.style.opacity = '0';
+        reveal.observe(el);
+    });
+}

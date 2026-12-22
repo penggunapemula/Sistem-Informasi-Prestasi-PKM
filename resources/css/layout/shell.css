@@ -11,7 +11,7 @@
 .topbar-brand img { width: 178px; height: 44px; object-fit: contain; object-position: left center; }
 .brand-mark { display: grid; place-items: center; width: 2.35rem; height: 2.35rem; flex-shrink: 0; border-radius: 12px; background: linear-gradient(160deg, #ffc247, var(--amber)); color: #3a2400; font-weight: 800; font-size: .9rem; letter-spacing: .02em; box-shadow: 0 1px 0 rgb(255 255 255 / .55) inset, 0 6px 14px -4px rgb(0 0 0 / .45); }
 .brand-text { line-height: 1.15; overflow: hidden; white-space: nowrap; }
-.brand-text strong { display: block; font-family: Georgia, 'Times New Roman', serif; font-size: 1.02rem; font-weight: 700; letter-spacing: .06em; }
+.brand-text strong { display: block; font-family: var(--font-sans); font-size: 1.02rem; font-weight: 700; letter-spacing: .06em; }
 .brand-text span { font-size: .68rem; color: #b9cad7; letter-spacing: .04em; }
 .sidebar-nav { flex: 1; overflow-y: auto; padding: .5rem .6rem 1rem; scrollbar-width: thin; scrollbar-color: #3a4a60 transparent; }
 .nav-group { margin-bottom: .4rem; }
@@ -38,7 +38,7 @@
 .topbar .icon-btn { color: var(--navy-900); }
 .topbar .icon-btn:hover { background: var(--brand-50); }
 .topbar-brand { display: none; align-items: center; gap: .6rem; color: var(--navy-900); text-decoration: none; }
-.topbar-brand strong { font-family: Georgia, 'Times New Roman', serif; font-size: .95rem; letter-spacing: .06em; }
+.topbar-brand strong { font-family: var(--font-sans); font-size: .95rem; letter-spacing: .06em; }
 .topbar-brand .brand-mark { width: 2rem; height: 2rem; border-radius: 10px; font-size: .78rem; }
 .topbar-search { position: relative; flex: 1; max-width: 26rem; margin-left: .4rem; }
 .topbar-search svg { position: absolute; left: .9rem; top: 50%; width: 1.05rem; height: 1.05rem; transform: translateY(-50%); color: var(--text-3); pointer-events: none; }

@@ -19,6 +19,7 @@
             </div>
         @endforeach
     </nav>
+    <a href="{{ route('home') }}" class="nav-link" title="Beranda Publik"><x-icon name="home" /><span>Beranda Publik</span></a>
     <a href="{{ route('profile.show') }}" class="sidebar-user">
         <span class="avatar">{{ $me->initials() }}</span>
         <span class="sidebar-user-meta"><strong>{{ \Illuminate\Support\Str::limit($me->name, 24) }}</strong><span>{{ $me->role->label() }}</span></span>

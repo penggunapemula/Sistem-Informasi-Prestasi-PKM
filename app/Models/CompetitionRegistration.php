@@ -21,8 +21,12 @@ class CompetitionRegistration extends Model
         'IMPLEMENTATION' => 'Pelaksanaan', 'ACHIEVEMENT_PENDING' => 'Verifikasi prestasi', 'ACHIEVEMENT_VERIFIED' => 'Prestasi valid', 'CLOSED' => 'Ditutup',
     ];
     protected $guarded = ['id'];
-    protected $casts = ['history' => 'array'];
+    protected $casts = ['history' => 'array', 'details' => 'array'];
 
+    public function teamMembers() { return $this->belongsToMany(User::class, 'team_members'); }
+    public function reports() { return $this->hasMany(ProgressReport::class); }
+    public function budgetItems() { return $this->hasMany(BudgetItem::class); }
+    public function recognition() { return $this->hasOne(Recognition::class); }
     public function reviews() { return $this->hasMany(CompetitionReview::class); }
     public function competition() { return $this->belongsTo(Competition::class); }
     public function user() { return $this->belongsTo(User::class); }

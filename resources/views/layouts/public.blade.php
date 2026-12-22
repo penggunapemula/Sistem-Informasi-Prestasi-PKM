@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#102d46">
+    <meta name="theme-color" content="#132a4f">
     <meta name="description" content="@yield('meta_description', 'Informasi dan layanan kemahasiswaan Universitas Udayana')">
     <title>@yield('title', 'Informasi') — Kemahasiswaan UNUD</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])

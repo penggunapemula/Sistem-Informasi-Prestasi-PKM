@@ -4,7 +4,7 @@
 @section('content')
 <section class="hero">
     <div class="hero-greet">
-        <h1>Selamat bekerja, {{ \Illuminate\Support\Str::of($user->name)->explode(' ')->first() }}</h1>
+        <h1>Selamat bekerja, {{ $user->name }}</h1>
         <div class="hero-meta"><span class="chip-glass"><x-icon name="user" /> {{ $user->lecturerProfile?->nidn ? 'NIDN '.$user->lecturerProfile->nidn : 'Dosen' }}</span>
             @if ($user->lecturerProfile?->faculty)<span class="chip-glass"><x-icon name="home" /> {{ $user->lecturerProfile->faculty->name }}</span>@endif</div>
     </div>

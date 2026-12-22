@@ -2,6 +2,7 @@
 @section('title', 'Periksa Proposal PKM')
 @section('breadcrumb')<x-breadcrumb :items="['Verifikasi PKM' => route('pkm.admin.index'), 'Detail' => null]" />@endsection
 @section('content')
+<x-page-header :title="$__env->yieldContent('title')" />
 @php use App\Enums\PkmStatus; @endphp
 <div class="space-y-4">
     <div><x-chat-start :user-id="$submission->team->leader_id" type="bantuan_admin" context-type="pkm_submission" :context-id="$submission->id" label="Chat dengan Ketua Tim" /></div>

@@ -29,6 +29,8 @@
 </label>
 <label>Thumbnail<input class="input" type="file" name="thumbnail" accept="image/png,image/jpeg,image/webp"></label>
 <label>Featured Image<input class="input" type="file" name="featured_image" accept="image/png,image/jpeg,image/webp"></label>
+<label>URL Video (YouTube/Vimeo)<input class="input" type="url" name="video_url" value="{{ old('video_url',$news->video_url) }}" placeholder="https://youtu.be/..."></label>
+<p class="full muted">Gambar maksimal 100 MB. Batas server saat ini: {{ ini_get('upload_max_filesize') }} per berkas, {{ ini_get('post_max_size') }} per kiriman.</p>
 <label>Caption Gambar<input class="input" name="image_caption" value="{{ old('image_caption',$news->image_caption) }}"></label>
 <label>SEO Title<input class="input" name="seo_title" value="{{ old('seo_title',$news->seo_title) }}"></label>
 <label>Meta Description<textarea class="input" name="meta_description">{{ old('meta_description',$news->meta_description) }}</textarea></label>

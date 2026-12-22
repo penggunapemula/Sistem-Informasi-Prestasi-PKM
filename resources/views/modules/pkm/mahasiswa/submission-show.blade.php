@@ -2,6 +2,7 @@
 @section('title', 'Proposal PKM')
 @section('breadcrumb')<x-breadcrumb :items="['PKM' => route('pkm.mahasiswa.index'), 'Proposal' => null]" />@endsection
 @section('content')
+<x-page-header :title="$__env->yieldContent('title')" />
 @php $adminId = \App\Models\User::role(\App\Enums\UserRole::Admin)->where('is_active', true)->value('id'); @endphp
 <div class="mb-4 flex flex-wrap gap-2">
     @can('update', $submission)<a href="{{ route('pkm.mahasiswa.submission.edit', $submission) }}" class="btn btn-secondary btn-sm">Ubah / unggah dokumen</a>@endcan

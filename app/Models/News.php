@@ -11,7 +11,7 @@ class News extends Model
 {
     use SoftDeletes;
 
-    protected $fillable = ['category_id', 'author_id', 'title', 'slug', 'excerpt', 'content', 'thumbnail', 'featured_image', 'image_caption', 'seo_title', 'meta_description', 'status', 'is_featured', 'published_at'];
+    protected $fillable = ['category_id', 'author_id', 'title', 'slug', 'excerpt', 'content', 'thumbnail', 'featured_image', 'image_caption', 'video_url', 'seo_title', 'meta_description', 'status', 'is_featured', 'published_at'];
 
     protected function casts(): array
     {

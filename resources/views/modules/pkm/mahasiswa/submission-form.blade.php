@@ -2,6 +2,7 @@
 @section('title', 'Proposal PKM')
 @section('breadcrumb')<x-breadcrumb :items="['PKM' => route('pkm.mahasiswa.index'), $team->name => route('pkm.mahasiswa.team.show', $team), 'Proposal' => null]" />@endsection
 @section('content')
+<x-page-header :title="$__env->yieldContent('title')" />
 <form method="POST" enctype="multipart/form-data" class="card card-pad" style="max-width:42rem"
       action="{{ $submission ? route('pkm.mahasiswa.submission.update', $submission) : route('pkm.mahasiswa.submission.store', $team) }}">
     @csrf

@@ -150,9 +150,12 @@ class CmsController extends Controller
             'category_id' => 'nullable|exists:news_categories,id',
             'excerpt' => 'nullable|string|max:500',
             'content' => 'required|string',
-            'thumbnail' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:4096',
-            'featured_image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:4096',
+            'thumbnail' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:102400',
+            'featured_image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:102400',
             'image_caption' => 'nullable|string|max:255',
+            'video_url' => ['nullable', 'string', 'max:255', function ($attribute, $value, $fail) {
+                if (! \App\Support\VideoEmbed::url($value)) $fail('Gunakan tautan video YouTube atau Vimeo yang valid.');
+            }],
             'seo_title' => 'nullable|string|max:200',
             'meta_description' => 'nullable|string|max:500',
             'status' => 'required|in:draft,published,archived',

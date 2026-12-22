@@ -28,13 +28,14 @@ class CompetitionReviewController extends Controller
         abort_unless($review->reviewer_id === $r->user()->id, 403);
         abort_if($review->submitted_at || $review->registration->status !== 'UNDER_REVIEW', 422, 'Penilaian terkunci atau tahap review belum dibuka.');
         $rules = ['notes' => 'required|max:2000', 'no_conflict' => 'accepted', 'scores' => 'required|array'];
-        foreach (array_keys(Review::RUBRIC) as $k) {
+        $rubric = Review::rubricFor($review->registration->competition->name);
+        foreach (array_keys($rubric) as $k) {
             $rules["scores.$k"] = 'required|integer|between:0,100';
         }
         $data = $r->validate($rules);
-        $scores = array_intersect_key($data['scores'], Review::RUBRIC);
+        $scores = array_intersect_key($data['scores'], $rubric);
         $total = 0;
-        foreach (Review::RUBRIC as $k => $w) {
+        foreach ($rubric as $k => $w) {
             $total += $scores[$k] * $w / 100;
         }
         $review->update(['scores' => $scores, 'total' => (int) round($total), 'notes' => $data['notes'], 'submitted_at' => now()]);
